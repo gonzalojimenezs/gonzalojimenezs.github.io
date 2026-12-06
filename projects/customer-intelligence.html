@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Customer Intelligence Platform: a portfolio project brief by Gonzalo Jiménez Sauri using public or synthetic data.">
+  <title>Customer Intelligence Platform — Gonzalo Jiménez Sauri</title>
+  <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;var l=localStorage.getItem('lang');if(!l)l=(navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en';document.documentElement.lang=l;}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Gonzalo Jiménez Sauri, home"><span class="brand-mark">G</span><span>GONZALO JIMÉNEZ SAURI<span class="brand-muted" data-i18n="brand_role">/DATA ANALYST</span></span></a>
+  <nav aria-label="Main navigation">
+    <a href="../index.html#work" data-i18n="nav_work">Selected work</a><a href="../index.html#experience" data-i18n="nav_experience">Experience</a>
+    <div class="toggles"><button type="button" class="toggle lang-toggle" data-lang-toggle aria-label="Cambiar a español"><span data-lang="en">EN</span><span class="toggle-sep">/</span><span data-lang="es">ES</span></button><button type="button" class="toggle theme-toggle" data-theme-toggle aria-label="Switch to light mode"><span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span></button></div>
+    <a class="nav-contact" href="mailto:gonzajimenezsauri@gmail.com"><span data-i18n="nav_contact">Get in touch</span> <span class="arrow">↗</span></a>
+  </nav>
+</header>
+<main>
+  <section class="project-hero page-wrap">
+    <a class="back-link" href="../index.html#work" data-i18n="pb_back">← BACK TO SELECTED WORK</a>
+    <p class="eyebrow" data-i18n="pb_eyebrow">FLAGSHIP PROJECT / CUSTOMER ANALYTICS</p>
+    <h1 data-i18n="pb_title">Customer Intelligence<br><span class="accent">Platform.</span></h1>
+    <p class="project-lede" data-i18n="pb_lede">A transparent, end-to-end example of turning customer activity into practical decisions about value, retention and growth.</p>
+    <div class="brief-status"><span><i></i> <span data-i18n="pb_status">PROJECT BRIEF · ANALYSIS IN PROGRESS</span></span><span data-i18n="pb_data">PUBLIC / SYNTHETIC DATA ONLY</span></div>
+  </section>
+  <section class="project-body page-wrap">
+    <aside class="project-sidebar">
+      <p class="eyebrow" data-i18n="pb_glance">AT A GLANCE</p>
+      <dl>
+        <dt data-i18n="pb_dt1">Business area</dt><dd data-i18n="pb_dd1">Customer analytics</dd>
+        <dt data-i18n="pb_dt2">Questions</dt><dd data-i18n="pb_dd2">Value · retention · cross-sell</dd>
+        <dt data-i18n="pb_dt3">Planned tools</dt><dd>SQL · Python · Power BI</dd>
+        <dt data-i18n="pb_dt4">Data policy</dt><dd data-i18n="pb_dd4">Public or synthetic</dd>
+        <dt data-i18n="pb_dt5">Current status</dt><dd data-i18n="pb_dd5">Scope defined</dd>
+      </dl>
+      <a class="text-link" href="../cv/Gonzalo-Jimenez-Sauri-CV-EN.pdf" data-cv download><span data-i18n="cta_cv">Download CV</span> <span>↓</span></a>
+    </aside>
+    <div class="brief-content">
+      <section>
+        <p class="eyebrow" data-i18n="pb_s1_e">01 / THE BUSINESS QUESTION</p>
+        <h2 data-i18n="pb_s1_h">Where can a team focus its next customer action?</h2>
+        <p data-i18n="pb_s1_p">Customer teams often need a consistent view of who contributes value, whose activity is changing and which customers may be suitable for a relevant next offer. This project will build a small analytical workflow that makes those questions measurable and explainable.</p>
+        <p class="callout" data-i18n="pb_callout">The project demonstrates the analytical pattern. It does not represent results from Amazon, IG Group, Nationale-Nederlanden, BBVA or any other employer.</p>
+      </section>
+      <section>
+        <p class="eyebrow" data-i18n="pb_s2_e">02 / QUESTIONS TO ANSWER</p>
+        <ul data-i18n="pb_s2_list"><li>How is customer value distributed across the portfolio?</li><li>Which customer groups show meaningfully different engagement or value patterns?</li><li>What activity changes can act as transparent retention signals?</li><li>Which segments could be reviewed for a relevant cross-sell or upsell opportunity?</li><li>How stable are the conclusions when definitions and time windows change?</li></ul>
+      </section>
+      <section>
+        <p class="eyebrow" data-i18n="pb_s3_e">03 / PROPOSED WORKFLOW</p>
+        <div class="workflow" data-i18n="pb_s3_flow"><div><b>01</b><strong>Define</strong><span>Business questions, grain, windows and KPI rules</span></div><div><b>02</b><strong>Prepare</strong><span>SQL model, data dictionary and quality checks</span></div><div><b>03</b><strong>Explore</strong><span>Python distributions, cohorts, segments and CLTV proxy</span></div><div><b>04</b><strong>Communicate</strong><span>Decision-focused report with limitations and next steps</span></div></div>
+      </section>
+      <section>
+        <p class="eyebrow" data-i18n="pb_s4_e">04 / ANALYTICAL DESIGN</p>
+        <h2 data-i18n="pb_s4_h">Metrics with definitions people can inspect.</h2>
+        <ul data-i18n="pb_s4_list"><li><b>Customer value:</b> observed revenue or contribution over a defined period; a CLTV proxy will be clearly separated from a forecast.</li><li><b>Engagement:</b> recency, frequency and activity trends suited to the selected dataset.</li><li><b>Retention signal:</b> a rule-based change in activity, evaluated on a later period where data permits.</li><li><b>Opportunity:</b> segment fit and product affinity indicators, presented as candidates for review rather than automated decisions.</li></ul>
+      </section>
+      <section>
+        <p class="eyebrow" data-i18n="pb_s5_e">05 / TRUST AND VALIDATION</p>
+        <p data-i18n="pb_s5_p1">Before interpreting outputs, check unique keys, date coverage, missingness, duplicate events, value ranges and reconciliation between source and model totals. Validate segment stability across reasonable parameter choices. If a predictive component is added, use a time-based holdout and compare against a simple baseline. Avoid leakage from future activity.</p>
+        <p data-i18n="pb_s5_p2">Results will state the dataset's coverage and known bias. Synthetic data can demonstrate the workflow, but cannot establish real-world business impact or model performance.</p>
+      </section>
+      <section>
+        <p class="eyebrow" data-i18n="pb_s6_e">06 / PLANNED DELIVERABLES</p>
+        <ul data-i18n="pb_s6_list"><li>README with source, license, setup and data dictionary.</li><li>SQL transformations for customer-level features and documented checks.</li><li>Python analysis notebook or scripts with reproducible steps.</li><li>Dashboard / report focused on customer value, retention signals and segment comparison.</li><li>Case study with findings, recommendations, assumptions and limitations.</li></ul>
+      </section>
+      <section>
+        <p class="eyebrow" data-i18n="pb_s7_e">07 / MILESTONES</p>
+        <ol class="milestones" data-i18n="pb_s7_list"><li><span>Dataset selection</span><em>Review public source and terms; otherwise define synthetic generator.</em></li><li><span>Metric and schema design</span><em>Set grain, dates, definitions and data quality rules.</em></li><li><span>SQL feature layer</span><em>Build customer aggregates and validate totals.</em></li><li><span>Exploration and evaluation</span><em>Profile distributions, segments and retention signals.</em></li><li><span>Decision-ready output</span><em>Build visual summary and write evidence-based recommendations.</em></li></ol>
+      </section>
+      <section>
+        <p class="eyebrow" data-i18n="pb_s8_e">08 / SUCCESS CRITERIA</p>
+        <p data-i18n="pb_s8_p">A reader can reproduce the analysis, understand each metric, see how quality was checked, distinguish observed from illustrative results, and explain what decision the work supports. No impact figure will be published without evidence from the project data.</p>
+      </section>
+      <a class="button primary brief-button" href="../index.html#work"><span data-i18n="pb_back_btn">Back to portfolio</span> <span>↗</span></a>
+    </div>
+  </section>
+</main>
+<footer class="page-wrap footer"><a class="brand" href="../index.html"><span class="brand-mark">G</span><span>GONZALO JIMÉNEZ SAURI</span></a><span data-i18n="pb_data">PUBLIC / SYNTHETIC DATA ONLY</span><a href="#" data-i18n="back_top">BACK TO TOP ↑</a></footer>
+<script src="../script.js"></script>
+</body>
+</html>
