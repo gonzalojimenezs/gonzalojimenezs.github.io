@@ -35,6 +35,7 @@
     { en: 'How I work', es: 'Cómo trabajo', href: base + 'index.html#about', k: 'about' },
     { en: 'Experience', es: 'Experiencia', href: base + 'index.html#experience', k: 'ig group cv career' },
     { en: 'Download CV (PDF)', es: 'Descargar CV (PDF)', run: function () { var a = document.createElement('a'); a.href = base + 'cv/Gonzalo-Jimenez-Sauri-CV-' + (es() ? 'ES' : 'EN') + '.pdf'; a.download = ''; document.body.appendChild(a); a.click(); a.remove(); }, k: 'resume pdf' },
+    { en: 'Download plain CV (ATS-friendly)', es: 'Descargar CV sencillo (para ATS)', run: function () { var a = document.createElement('a'); a.href = base + 'cv/Gonzalo-Jimenez-Sauri-CV-' + (es() ? 'ES' : 'EN') + '-ATS.pdf'; a.download = ''; document.body.appendChild(a); a.click(); a.remove(); }, k: 'resume pdf ats plain' },
     { en: 'Email Gonzalo', es: 'Escribir a Gonzalo', href: 'mailto:gonzajimenezsauri@gmail.com', k: 'contact mail' },
     { en: 'LinkedIn', es: 'LinkedIn', href: 'https://www.linkedin.com/in/gonzalojimenezsauri', ext: true, k: 'social' },
     { en: 'GitHub', es: 'GitHub', href: 'https://github.com/gonzalojimenezs', ext: true, k: 'code repo' },

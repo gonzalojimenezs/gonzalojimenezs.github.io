@@ -7,7 +7,7 @@
     role: 'Analista de Datos Senior', city: 'Madrid', langs: 'Español e inglés',
     hero_title: 'Encuentro el <span class="sel">número</span><br>que cambia la decisión.',
     hero_lede: 'Hola, soy Gonzalo. Llevo ocho años haciendo analítica en banca, seguros y trading, casi siempre sentado al lado de la gente de ventas y marketing. Por el camino he construido modelos que ayudaron a los equipos comerciales de BBVA a superar su objetivo en un 18%, he liberado más de 60 horas al mes de reporting en Nationale-Nederlanden y me encargué del testing de un rediseño de rebates en IG Group que bajó su coste un 10% y llegó a un 25–30% más de clientes.',
-    cta_cv: 'Descarga mi CV', cta_work: 'Enséñame los proyectos',
+    cta_cv: 'Descarga mi CV', cta_ats: '¿Lo necesitas sencillo? Versión para ATS', cta_ats2: 'CV para ATS', cta_work: 'Enséñame los proyectos',
     career_h: 'Mi carrera, en un gráfico (cómo no)', career_note: '2016 → hoy',
     lane_place: 'vivo en', lane_work: 'trabajo', lane_study: 'estudios', lane_side: 'emprendí', tl_tarju: 'cofundador · flyers, trípticos, tarjetas y marketing', tl_ba: 'Adm. de Empresas',
     tl_bbva: 'Modelo de sinergias por referidos entre banca minorista y empresas · ventas un 18% sobre objetivo',
@@ -141,7 +141,7 @@
     });
     document.title = lang === 'es' ? titleEs : titleEn;
     document.querySelectorAll('[data-cv]').forEach(function (a) {
-      a.setAttribute('href', a.getAttribute('href').replace(/CV-(EN|ES)\.pdf$/, 'CV-' + lang.toUpperCase() + '.pdf'));
+      a.setAttribute('href', a.getAttribute('href').replace(/CV-(EN|ES)(-ATS)?\.pdf/, 'CV-' + lang.toUpperCase() + '$2.pdf'));
     });
     document.querySelectorAll('[data-lang-toggle]').forEach(function (b) { b.setAttribute('aria-label', META[lang].aria_lang); });
     setThemeLabel();
