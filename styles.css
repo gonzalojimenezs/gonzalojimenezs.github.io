@@ -62,7 +62,7 @@ html[lang="en"] .lang-toggle [data-lang="en"],html[lang="es"] .lang-toggle [data
 .career{padding-bottom:110px}
 .career-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;margin-bottom:12px}
 .career-scroll{overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
-.career-chart{position:relative;min-width:780px;padding:34px 0 4px 84px;font-family:var(--mono)}
+.career-chart{position:relative;min-width:960px;padding:34px 0 4px 84px;font-family:var(--mono)}
 .cc-grid{position:absolute;inset:0 0 0 84px;pointer-events:none}
 .cc-grid span{position:absolute;top:0;bottom:0;left:calc(var(--x)*1%);border-left:1px dashed var(--line);padding-left:6px;font-size:11px;color:var(--muted)}
 .cc-lane{position:relative}
@@ -86,11 +86,13 @@ html[lang="en"] .lang-toggle [data-lang="en"],html[lang="es"] .lang-toggle [data
 .seg-note{top:44px;font-size:11.5px;line-height:1.5;color:var(--soft);white-space:normal;width:max(100%,190px);max-width:330px}
 .c-bbva{--seg:var(--c1)}
 .c-nn{--seg:var(--c3)}
-.c-ig{--seg:var(--highlight)}
-.c-ig .seg-name,.c-ig .seg-note{left:auto;right:0;text-align:right;white-space:nowrap;width:auto;max-width:none}
-.c-ig .seg-name{top:auto;bottom:38px;color:var(--highlight)}
-.c-ig .seg-note{top:auto;bottom:18px;color:var(--text)}
-.c-ig::after{content:'';position:absolute;right:0;bottom:12px;height:6px;border-right:1px solid var(--highlight)}
+.c-ig{--seg:var(--c4)}
+.c-intern{--seg:var(--c5);opacity:.85}
+.c-intern .seg-name{font-size:13px;color:var(--soft)}
+.seg.above .seg-name,.seg.above .seg-note{left:auto;right:0;text-align:right;white-space:nowrap;width:auto;max-width:none}
+.seg.above .seg-name{top:auto;bottom:38px}
+.seg.above .seg-note{top:auto;bottom:18px}
+.seg.above::after{content:'';position:absolute;right:0;bottom:12px;height:6px;border-right:1px solid var(--line-strong)}
 .c-now{--seg:var(--c-other);border-radius:3px;animation:grow .9s .36s both,pulse 2.4s 1.4s ease-in-out infinite}
 .c-now .seg-name{left:auto;right:0;font:500 11px var(--mono);color:var(--muted)}
 @keyframes pulse{50%{opacity:.4}}
