@@ -1,0 +1,9 @@
+check_name,found_in_raw,remaining_in_model
+duplicate_assignment_rows,310,0
+qa_test_accounts,60,0
+users_in_both_arms,45,0
+duplicate_events,419,0
+deposits_keyed_in_cents,194,0
+events_before_signup,84,0
+trades_without_deposit,0,0
+users_without_assignment,0,0

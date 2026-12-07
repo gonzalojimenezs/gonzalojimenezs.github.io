@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1b26">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="description" content="The Free-Month Experiment: an A/B test case study by Gonzalo Jiménez Sauri. Test plan, power, an interactive readout dashboard, sample-ratio mismatch, peeking, regression adjustment and a clear call, on synthetic data.">
+  <title>The Free-Month Experiment — Gonzalo Jiménez Sauri</title>
+  <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;var l=localStorage.getItem('lang');if(!l)l=(navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en';document.documentElement.lang=l;}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="customer-intelligence/case-study.css">
+  <link rel="stylesheet" href="pricing-experiment/abt.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="page-wrap topbar-inner">
+    <a class="brand" href="../index.html" aria-label="Gonzalo Jiménez Sauri, home"><span class="logo" aria-hidden="true"><i>&lt;</i>g<b>.</b>j<b>.</b>s<em>/</em><i>&gt;</i></span><span class="brand-name">Gonzalo Jiménez Sauri</span><span class="caret" aria-hidden="true"></span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work" data-i18n="nav_work">Work</a>
+      <a href="../index.html#about" data-i18n="nav_about">About</a>
+      <a href="../index.html#experience" data-i18n="nav_experience">Experience</a>
+      <a href="mailto:gonzajimenezsauri@gmail.com" data-i18n="nav_email">Email</a>
+      <span class="toggles">
+        <button type="button" class="toggle lang-toggle" data-lang-toggle aria-label="Cambiar a español"><span data-lang="en">EN</span><span data-lang="es">ES</span></button>
+        <button type="button" class="toggle theme-toggle" data-theme-toggle aria-label="Switch to light mode"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+      </span>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="project-hero page-wrap">
+    <a href="../index.html#work" class="back-link" data-i18n="cs_back">← All case studies</a>
+    <p class="eyebrow" data-i18n="ab_hero_e">Case study 04 · Fintech · pricing A/B test</p>
+    <h1 data-i18n="ab_title">The Free-Month Experiment</h1>
+    <p class="project-lede" data-i18n="ab_lede">An investing app gave new clients a month of free trades. More of them signed up and funded. But did it make any money? A full A/B test, from the plan to the call, with two bugs caught along the way.</p>
+    <div class="brief-status"><span><i></i> <span data-i18n="ab_status">Version 1 · Dec 2026</span></span><span data-i18n="ab_synth">100% synthetic data</span></div>
+    <div class="ci-kpis"><div><b data-i18n="ab_k1_v">+5.4 pp</b><span data-i18n="ab_k1">more sign-ups funded their account within 14 days (32.8% → 38.2%)</span></div><div><b data-i18n="ab_k2_v">-4.6%</b><span data-i18n="ab_k2">revenue per sign-up over 90 days. The free month isn't free</span></div><div><b data-i18n="ab_k3_v">+€1.48</b><span data-i18n="ab_k3">more revenue per beginner sign-up, but −€5.61 per experienced one</span></div><div><b data-i18n="ab_k4_v">26%</b><span data-i18n="ab_k4">of fake A/A tests “win” if you peek daily and stop at p < 0.05</span></div></div>
+  </section>
+  <section class="project-body page-wrap">
+    <aside class="project-sidebar">
+      <p class="eyebrow" data-i18n="cs_glance">At a glance</p>
+      <dl><dt data-i18n="ab_dt0">Role</dt><dd data-i18n="ab_dd0">Analyst: design, analysis, readout</dd><dt data-i18n="ab_dt1">Audience</dt><dd data-i18n="ab_dd1">Growth, finance and product leads</dd><dt data-i18n="ab_dt2">Tools</dt><dd data-i18n="ab_dd2">SQL (DuckDB) · Python · SciPy · JavaScript/SVG</dd><dt data-i18n="ab_dt3">Data</dt><dd data-i18n="ab_dd3">Synthetic investing app, Mar–Jun 2026</dd></dl>
+      <nav class="ci-jump"><a href="#ab-s1" data-i18n="ab_j1">The brief</a><a href="#ab-s2" data-i18n="ab_j2">The plan</a><a href="#ab-s3" data-i18n="ab_j3">Dashboard</a><a href="#ab-s4" data-i18n="ab_j4">What happened</a><a href="#ab-s5" data-i18n="ab_j5">Under the hood</a><a href="#ab-s6" data-i18n="ab_j6">Data and quality</a><a href="#ab-s7" data-i18n="ab_j7">Reproduce</a><a href="#data" data-i18n="ab_j8">Download the data</a></nav>
+      <a class="text-link" href="../cv/Gonzalo-Jimenez-Sauri-CV-EN.pdf" data-cv download><span data-i18n="cta_cv">Download CV</span> <span>↓</span></a>
+    </aside>
+    <div class="brief-content ci-content">
+
+<section id="ab-s1">
+  <p class="eyebrow" data-i18n="ab_e1">01  The brief</p>
+  <h2 data-i18n="ab_h1">Free trades for a month: genius growth hack or expensive gift?</h2>
+  <p data-i18n="ab_p1a">Kumo Invest is a fictional app for buying shares and ETFs. It charges €3 a trade. The growth team was sure that a free first month would get more new sign-ups to actually fund their account. Finance was sure it would just give money away. Both were a bit right.</p>
+  <p data-i18n="ab_p1b">So we ran a proper A/B test: four weeks, a written plan before launch, and an honest readout at the end. This page walks through the whole thing: the plan, a dashboard you can play with, what we found, the stats underneath, and the two bugs that almost fooled us.</p>
+  <p class="callout" data-i18n="ab_callout">All data is synthetic, made by a documented script. Kumo Invest doesn't exist. Nothing here comes from, or describes results at, IG Group, Amazon, Nationale-Nederlanden, BBVA or any other employer.</p>
+</section>
+<section id="ab-s2">
+  <p class="eyebrow" data-i18n="ab_e2">02  The plan</p>
+  <h2 data-i18n="ab_h2">Write it down before you look</h2>
+  <p data-i18n="ab_p2">Every new sign-up between 2 and 29 March 2026 was randomly put into A or B by the server, 50/50. Everything below was agreed before the first user saw anything, so nobody could move the goalposts later. Not even me.</p>
+  <div class="ab-arms"><div class="ab-arm a"><span class="tag">A · CONTROL</span><h4 data-i18n="ab_armA_h">€3 per trade, from day one</h4><p data-i18n="ab_armA_p">Today's sign-up flow. Plus the 0.25% FX fee on non-euro shares.</p></div><div class="ab-arm b"><span class="tag">B · FREE MONTH</span><h4 data-i18n="ab_armB_h">Your first 30 days of trades are free</h4><p data-i18n="ab_armB_p">Same flow, with the offer up front. No commission for 30 days after the first deposit, then €3. FX fee still applies.</p></div></div>
+  <div class="ab-plan"><div class="wide"><b data-i18n="ab_pl0_k">Hypothesis</b><span data-i18n="ab_pl0_v">A free first month removes the fear of fees, so more new sign-ups fund their account, and the extra clients more than pay for the commissions we give away.</span></div><div class=""><b data-i18n="ab_pl1_k">Primary metric</b><span data-i18n="ab_pl1_v">Funded within 14 days of sign-up</span></div><div class=""><b data-i18n="ab_pl2_k">The metric that decides</b><span data-i18n="ab_pl2_v">Revenue per sign-up over 90 days (commissions + FX fees)</span></div><div class=""><b data-i18n="ab_pl3_k">Guardrails</b><span data-i18n="ab_pl3_v">KYC approval rate, median first deposit, no billing errors</span></div><div class=""><b data-i18n="ab_pl4_k">Pre-registered split</b><span data-i18n="ab_pl4_v">Self-declared experience: beginner / some / experienced</span></div><div class=""><b data-i18n="ab_pl5_k">Sample size</b><span data-i18n="ab_pl5_v">8,806 per arm to spot 2 pp on a 33% baseline; 11,163 per arm for €1.50 of revenue. α 0.05, power 80%.</span></div><div class=""><b data-i18n="ab_pl6_k">Duration</b><span data-i18n="ab_pl6_v">23 days needed, so we ran 28: four full weeks, so every weekday counts the same. No stopping early.</span></div><div class="wide"><b data-i18n="ab_pl7_k">Decision rule</b><span data-i18n="ab_pl7_v">Ship if 90-day revenue per sign-up is not worse than control and the primary metric improves. If segments disagree, ship only where it pays.</span></div></div>
+</section>
+<section id="ab-s3">
+  <p class="eyebrow" data-i18n="ab_e3">03  The dashboard</p>
+  <h2 data-i18n="ab_h3">The experiment readout</h2>
+  <p data-i18n="ab_p3">Pick a metric and a group, then drag the slider back to an early day to see what you'd have concluded if you'd stopped there. Spoiler: the early days are very convincing and quite wrong about the size. Hover anything for the exact numbers.</p>
+  <div class="ab-dash tcg-dash" id="ab-dash">
+    <div class="ab-dash-head"><strong>Kumo Invest · Free-month test</strong><span data-i18n="ab_dash_tag">Synthetic data · sign-ups 2–29 Mar 2026</span></div>
+    <div class="ab-filters"></div><div class="ab-verdict"></div><div class="ab-kpis"></div><div class="ab-grid"></div><p class="ab-note"></p>
+  </div>
+  <noscript><p>The interactive dashboard needs JavaScript.</p></noscript>
+</section>
+<section id="ab-s4">
+  <p class="eyebrow" data-i18n="ab_e4">04  What happened</p>
+  <h2 data-i18n="ab_h4">Four slides for the Monday meeting</h2>
+  <p data-i18n="ab_p4">Headline first, then the evidence, then what it means. The way I'd actually present it.</p>
+  <div class="ab-slides"><article class="ab-slide"><span class="snum">01 / 04</span><h3 data-i18n="ab_s1_h">Everybody loves free stuff. Conversion went up across the board.</h3><div class="ab-big"><div><b data-i18n="ab_s1_b0">+5.4 pp</b><span data-i18n="ab_s1_bl0">funded within 14 days</span></div><div><b data-i18n="ab_s1_b1">+9.0 pp</b><span data-i18n="ab_s1_bl1">placed a first trade within 14 days</span></div><div><b data-i18n="ab_s1_b2">+6.0 pp</b><span data-i18n="ab_s1_bl2">still trading in days 61–90</span></div></div><p data-i18n="ab_s1_p">Of 27,222 sign-ups split 50/50, the free-month group funded more (38.2% vs 32.8%), traded sooner and was still around two months later. Every one of these is way past any reasonable doubt (p &lt; 0.001).</p><div class="so"><p data-i18n="ab_s1_so">If the brief had been “get more funded clients”, we'd be done by lunch. It wasn't.</p></div></article><article class="ab-slide"><span class="snum">02 / 04</span><h3 data-i18n="ab_s2_h">…but the money didn't follow. Not for everyone, anyway.</h3><div class="ab-big"><div><b data-i18n="ab_s2_b0">−€0.69</b><span data-i18n="ab_s2_bl0">revenue per sign-up, 90 days</span></div><div><b data-i18n="ab_s2_b1">-4.6%</b><span data-i18n="ab_s2_bl1">vs control</span></div><div><b data-i18n="ab_s2_b2">-8%</b><span data-i18n="ab_s2_bl2">median first deposit (guardrail)</span></div></div><p data-i18n="ab_s2_p">Thirty days of free trades means thirty days of commission you don't collect. Across everyone, 90-day revenue per sign-up came in at €14.38 vs €15.07. The interval (−€1.42 to +€0.04) just about touches zero, so “it's flat” is the generous read. The new clients also put in smaller first deposits.</p><div class="so"><p data-i18n="ab_s2_so">A win on the metric that's quick to move isn't a win on the metric that pays the bills.</p></div></article><article class="ab-slide"><span class="snum">03 / 04</span><h3 data-i18n="ab_s3_h">Beginners pay it back by day 66. Experienced investors just pocket the free trades.</h3><div class="ab-big"><div><b data-i18n="ab_s3_b0">+€1.48</b><span data-i18n="ab_s3_bl0">per beginner sign-up</span></div><div><b data-i18n="ab_s3_b1">−€5.61</b><span data-i18n="ab_s3_bl1">per experienced sign-up</span></div><div><b data-i18n="ab_s3_b2">p &lt; 0.0001</b><span data-i18n="ab_s3_bl2">the difference between groups is real</span></div></div><p data-i18n="ab_s3_p">We wrote down before launch that we'd split results by self-declared experience, so this isn't a fishing trip. For beginners, the free month removes the “will fees eat my €200?” fear: more of them fund, they build a habit and keep trading after it ends. Experienced investors were going to fund anyway; for them it's just a discount.</p><figure class="ci-fig"><figcaption><span class="ci-fignum">FIG 1</span><strong data-i18n="ab_f1_t">Who actually pays for the free month</strong></figcaption><svg class="ci-chart" viewBox="0 0 640 260" role="img" aria-label="Cumulative revenue per sign-up, B minus A, by experience over 90 days"><line class="grid" x1="48" x2="510" y1="226.0" y2="226.0"/><text x="40" y="229.5" text-anchor="end">−€9</text><line class="grid" x1="48" x2="510" y1="173.0" y2="173.0"/><text x="40" y="176.5" text-anchor="end">−€6</text><line class="grid" x1="48" x2="510" y1="120.0" y2="120.0"/><text x="40" y="123.5" text-anchor="end">−€3</text><line class="zero" x1="48" x2="510" y1="67.0" y2="67.0"/><text x="40" y="70.5" text-anchor="end">0</text><line class="grid" x1="48" x2="510" y1="14.0" y2="14.0"/><text x="40" y="17.5" text-anchor="end">+€3</text><text x="48.0" y="242" text-anchor="middle">1</text><text x="198.5" y="242" text-anchor="middle">30</text><text x="354.3" y="242" text-anchor="middle">60</text><text x="510.0" y="242" text-anchor="middle">90</text><text x="279.0" y="258" text-anchor="middle" data-i18n="ab_c5_x">Days since sign-up</text><rect class="band" x="48.0" y="14" width="150.5" height="212" style="opacity:.06"/><text x="120.7" y="26" text-anchor="middle" data-i18n="ab_c5_fm">free month</text><path class="line l1" d="M48.0,67.0 L53.2,67.4 L58.4,68.0 L63.6,68.8 L68.8,69.9 L74.0,71.2 L79.1,72.7 L84.3,73.7 L89.5,75.3 L94.7,76.5 L99.9,78.2 L105.1,79.7 L110.3,81.6 L115.5,83.0 L120.7,84.1 L125.9,85.6 L131.1,87.2 L136.2,88.9 L141.4,90.3 L146.6,91.5 L151.8,93.0 L157.0,94.4 L162.2,95.5 L167.4,96.9 L172.6,98.1 L177.8,99.3 L183.0,100.8 L188.2,102.4 L193.3,103.4 L198.5,104.7 L203.7,105.9 L208.9,106.1 L214.1,106.1 L219.3,105.5 L224.5,105.1 L229.7,104.0 L234.9,102.6 L240.1,101.5 L245.3,99.8 L250.4,98.3 L255.6,97.2 L260.8,95.7 L266.0,94.3 L271.2,93.3 L276.4,91.9 L281.6,90.6 L286.8,89.6 L292.0,88.2 L297.2,86.6 L302.4,85.2 L307.6,84.0 L312.7,82.1 L317.9,80.7 L323.1,79.4 L328.3,78.1 L333.5,76.9 L338.7,75.9 L343.9,74.5 L349.1,73.7 L354.3,72.9 L359.5,71.6 L364.7,70.7 L369.8,69.1 L375.0,68.0 L380.2,67.0 L385.4,66.4 L390.6,65.0 L395.8,63.8 L401.0,62.5 L406.2,61.6 L411.4,60.9 L416.6,59.5 L421.8,58.4 L426.9,57.6 L432.1,56.9 L437.3,55.9 L442.5,54.7 L447.7,53.7 L452.9,52.7 L458.1,51.3 L463.3,50.2 L468.5,49.3 L473.7,48.3 L478.9,47.8 L484.0,47.0 L489.2,45.7 L494.4,44.6 L499.6,43.5 L504.8,42.9 L510.0,41.9"><title>Beginners: +€1.42 per sign-up after 90 days</title></path><circle class="dot s1" cx="510.0" cy="41.9" r="4"/><path class="line l3" d="M48.0,67.0 L53.2,67.6 L58.4,68.9 L63.6,69.9 L68.8,71.8 L74.0,73.1 L79.1,75.4 L84.3,78.6 L89.5,82.0 L94.7,84.7 L99.9,87.6 L105.1,90.8 L110.3,93.7 L115.5,96.7 L120.7,99.5 L125.9,102.6 L131.1,105.2 L136.2,107.5 L141.4,110.7 L146.6,113.8 L151.8,116.6 L157.0,118.9 L162.2,121.7 L167.4,124.5 L172.6,127.7 L177.8,130.7 L183.0,133.0 L188.2,136.0 L193.3,138.3 L198.5,140.7 L203.7,143.0 L208.9,144.1 L214.1,144.3 L219.3,144.3 L224.5,143.8 L229.7,143.3 L234.9,142.4 L240.1,140.4 L245.3,139.6 L250.4,138.1 L255.6,136.3 L260.8,134.0 L266.0,133.0 L271.2,132.2 L276.4,131.2 L281.6,129.8 L286.8,128.4 L292.0,127.7 L297.2,125.3 L302.4,124.1 L307.6,122.9 L312.7,122.2 L317.9,120.6 L323.1,120.3 L328.3,118.8 L333.5,117.7 L338.7,116.3 L343.9,114.8 L349.1,113.3 L354.3,111.4 L359.5,110.1 L364.7,108.7 L369.8,108.1 L375.0,106.7 L380.2,105.1 L385.4,104.3 L390.6,103.6 L395.8,102.1 L401.0,100.5 L406.2,99.1 L411.4,98.1 L416.6,97.4 L421.8,95.6 L426.9,94.5 L432.1,93.1 L437.3,92.2 L442.5,91.6 L447.7,90.8 L452.9,90.3 L458.1,89.2 L463.3,88.6 L468.5,88.3 L473.7,86.9 L478.9,86.5 L484.0,85.3 L489.2,84.1 L494.4,83.4 L499.6,83.2 L504.8,81.3 L510.0,80.7"><title>Some experience: −€0.78 per sign-up after 90 days</title></path><circle class="dot s3" cx="510.0" cy="80.7" r="4"/><path class="line l2" d="M48.0,67.0 L53.2,68.1 L58.4,71.2 L63.6,75.3 L68.8,79.1 L74.0,83.0 L79.1,87.8 L84.3,92.0 L89.5,98.4 L94.7,103.8 L99.9,110.1 L105.1,115.1 L110.3,120.5 L115.5,126.9 L120.7,133.2 L125.9,138.0 L131.1,144.6 L136.2,149.5 L141.4,154.9 L146.6,160.4 L151.8,165.9 L157.0,170.8 L162.2,176.5 L167.4,183.1 L172.6,189.9 L177.8,195.6 L183.0,200.7 L188.2,205.7 L193.3,211.6 L198.5,217.2 L203.7,224.1 L208.9,228.0 L214.1,229.6 L219.3,231.8 L224.5,232.5 L229.7,234.4 L234.9,234.0 L240.1,233.8 L245.3,232.4 L250.4,230.3 L255.6,230.2 L260.8,227.9 L266.0,225.8 L271.2,225.6 L276.4,224.1 L281.6,223.2 L286.8,221.1 L292.0,218.6 L297.2,217.9 L302.4,216.6 L307.6,216.9 L312.7,215.9 L317.9,214.9 L323.1,214.6 L328.3,215.5 L333.5,213.7 L338.7,211.9 L343.9,209.6 L349.1,208.9 L354.3,208.3 L359.5,209.2 L364.7,207.9 L369.8,206.0 L375.0,204.7 L380.2,203.0 L385.4,200.6 L390.6,201.2 L395.8,200.1 L401.0,199.6 L406.2,199.5 L411.4,197.8 L416.6,196.7 L421.8,196.5 L426.9,195.5 L432.1,196.8 L437.3,196.7 L442.5,195.4 L447.7,194.5 L452.9,195.4 L458.1,195.3 L463.3,195.6 L468.5,195.4 L473.7,195.6 L478.9,195.5 L484.0,195.4 L489.2,194.3 L494.4,193.7 L499.6,193.3 L504.8,193.7 L510.0,193.1"><title>Experienced: −€7.14 per sign-up after 90 days</title></path><circle class="dot s2" cx="510.0" cy="193.1" r="4"/><text x="520.0" y="45.9" class="strong" data-i18n="ab_c5_beginner">Beginners +€1.42</text><text x="520.0" y="84.7" class="strong" data-i18n="ab_c5_some">Some experience −€0.78</text><text x="520.0" y="197.1" class="strong" data-i18n="ab_c5_experienced">Experienced −€7.14</text><line class="guide" x1="385.4" x2="385.4" y1="37.0" y2="67.0"/><text x="381.4" y="33.0" text-anchor="end" data-i18n="ab_c5_be">beginners break even, day 66</text></svg><p class="ci-cap" data-i18n="ab_f1_c">Cumulative revenue per sign-up, B minus A. Below zero, the free month is still costing money. Beginners dip during the free month and climb out; experienced investors never do. Raw averages, so the end points differ a little from the capped, adjusted numbers above.</p><a class="ci-data" href="pricing-experiment/outputs/revenue_curve.csv" download><span data-i18n="ab_dl">Data (CSV) ↓</span></a></figure><div class="so"><p data-i18n="ab_s3_so">Same offer, opposite outcome. The average hid both stories.</p></div></article><article class="ab-slide"><span class="snum">04 / 04</span><h3 data-i18n="ab_s4_h">Two bugs tried to ruin the party. The checks caught both.</h3><div class="ab-big"><div><b data-i18n="ab_s4_b0">29%</b><span data-i18n="ab_s4_bl0">of B users on Android 4.12 were logged as exposed</span></div><div><b data-i18n="ab_s4_b1">38</b><span data-i18n="ab_s4_bl1">clients charged during their free month (€1,230 to refund)</span></div></div><p data-i18n="ab_s4_p">The analytics tool showed 48.8% of users in B instead of 50% (p = 0.0001). A 1-point gap sounds harmless; with this many users it's a red siren. The culprit: Android 4.12 crashed on B's welcome screen before logging the view. The server-side assignment was fine, so the analysis uses that. Separately, a billing rule charged some B clients during their free month.</p><div class="so"><p data-i18n="ab_s4_so">Check the plumbing before you read the results. Then read the results.</p></div></article></div>
+  <h3 data-i18n="ab_h4b">So, what do we do?</h3>
+  <ol class="ci-recs">
+    <li data-i18n="ab_r1"><strong>Ship the free month to beginners only.</strong> That's about 1,086 extra funded beginners and €21,633 of extra 90-day revenue a month, at today's sign-up volume.</li>
+    <li data-i18n="ab_r2"><strong>Keep €3 a trade for everyone else.</strong> Rolling it out to all would cost roughly €14,355 a month in 90-day revenue. Next test for them: a cheaper hook, like the first five trades free.</li>
+    <li data-i18n="ab_r3"><strong>Keep a 10% holdout</strong> of beginners on €3 for a quarter, to confirm the payback holds beyond 90 days. And refund the 38 clients the billing bug charged.</li>
+  </ol>
+</section>
+<section id="ab-s5">
+  <p class="eyebrow" data-i18n="ab_e5">05  Under the hood</p>
+  <h2 data-i18n="ab_h5">The stats, without the hand-waving</h2>
+  <h3 data-i18n="ab_h5a">Step zero: is the split actually 50/50?</h3>
+  <p data-i18n="ab_p5a">A sample-ratio mismatch (SRM) check is a chi-square test on how many users landed in each arm. Server-side assignments: 13,591 vs 13,631, p = 0.81. Fine. Client-side exposures: 13,405 vs 12,788, p = 0.0001. Not fine. Splitting by app version pointed straight at Android 4.12, between its release and the hot-fix.</p>
+  <figure class="ci-fig"><figcaption><span class="ci-fignum">FIG 2</span><strong data-i18n="ab_f2_t">Spot the broken app version</strong></figcaption><svg class="ci-chart" viewBox="0 0 640 228" role="img" aria-label="Share of logged exposures in arm B by app version"><line class="grid" x1="120.0" x2="120.0" y1="14" y2="206"/><text x="120.0" y="220" text-anchor="middle">0%</text><line class="grid" x1="253.3" x2="253.3" y1="14" y2="206"/><text x="253.3" y="220" text-anchor="middle">20%</text><line class="grid" x1="386.7" x2="386.7" y1="14" y2="206"/><text x="386.7" y="220" text-anchor="middle">40%</text><line class="grid" x1="520.0" x2="520.0" y1="14" y2="206"/><text x="520.0" y="220" text-anchor="middle">60%</text><line class="guide" x1="453.3" x2="453.3" y1="6" y2="206"/><text x="458.3" y="10" data-i18n="ab_c1_fair">fair split 50%</text><text x="0" y="35" class="lbl">Android 4.11</text><rect class="bar mbar" x="120" y="22" width="338.4" height="18" rx="3"><title>Android 4.11: 50.8% of exposures in B, χ² p = 0.45</title></rect><text x="466.4" y="35" class="strong" data-i18n="ab_c1_v0">50.8% · p = 0.45</text><text x="0" y="65" class="lbl">Android 4.12</text><rect class="bar s2" x="120" y="52" width="157.8" height="18" rx="3"><title>Android 4.12: 23.7% of exposures in B, χ² p = 0</title></rect><text x="285.8" y="65" class="strong" data-i18n="ab_c1_v1">23.7% · p &lt; 0.0001</text><text x="0" y="95" class="lbl">Android 4.12.1</text><rect class="bar mbar" x="120" y="82" width="331.7" height="18" rx="3"><title>Android 4.12.1: 49.8% of exposures in B, χ² p = 0.7</title></rect><text x="459.7" y="95" class="strong" data-i18n="ab_c1_v2">49.8% · p = 0.70</text><text x="0" y="125" class="lbl">iOS 7.3</text><rect class="bar mbar" x="120" y="112" width="336.8" height="18" rx="3"><title>iOS 7.3: 50.5% of exposures in B, χ² p = 0.43</title></rect><text x="464.8" y="125" class="strong" data-i18n="ab_c1_v3">50.5% · p = 0.43</text><text x="0" y="155" class="lbl">iOS 7.4</text><rect class="bar mbar" x="120" y="142" width="334.4" height="18" rx="3"><title>iOS 7.4: 50.2% of exposures in B, χ² p = 0.82</title></rect><text x="462.4" y="155" class="strong" data-i18n="ab_c1_v4">50.2% · p = 0.82</text><text x="0" y="185" class="lbl">Web</text><rect class="bar mbar" x="120" y="172" width="329.7" height="18" rx="3"><title>Web: 49.5% of exposures in B, χ² p = 0.43</title></rect><text x="457.7" y="185" class="strong" data-i18n="ab_c1_v5">49.5% · p = 0.43</text></svg><p class="ci-cap" data-i18n="ab_f2_c">Share of logged exposures that were in B, by app version. Every version sits near 50% except one. Fix: analyse on server-side assignment (intention-to-treat), which the crash couldn't touch.</p><a class="ci-data" href="pricing-experiment/outputs/srm_by_app_version.csv" download><span data-i18n="ab_dl">Data (CSV) ↓</span></a></figure>
+  <h3 data-i18n="ab_h5b">Why you shouldn't peek (and how to peek safely)</h3>
+  <p data-i18n="ab_p5b">On day 3, with only 3,245 sign-ups, funding was up +7.0 pp with p &lt; 0.001. Tempting! The final answer was +5.4 pp: real, but much smaller. Early results exaggerate. And when there's no effect at all, peeking every day and stopping at the first p &lt; 0.05 manufactures winners. I checked by running 2,000 fake A/A tests on the control group:</p>
+  <figure class="ci-fig"><figcaption><span class="ci-fignum">FIG 3</span><strong data-i18n="ab_f3_t">How often a test with no real effect “wins”</strong></figcaption><svg class="ci-chart" viewBox="0 0 640 142" role="img" aria-label="False-positive rate in 2,000 A/A tests by analysis rule"><line class="grid" x1="250.0" x2="250.0" y1="4" y2="122"/><text x="250.0" y="136" text-anchor="middle">0%</text><line class="guide" x1="305.0" x2="305.0" y1="4" y2="122"/><text x="305.0" y="136" text-anchor="middle">5%</text><line class="grid" x1="360.0" x2="360.0" y1="4" y2="122"/><text x="360.0" y="136" text-anchor="middle">10%</text><line class="grid" x1="470.0" x2="470.0" y1="4" y2="122"/><text x="470.0" y="136" text-anchor="middle">20%</text><line class="grid" x1="580.0" x2="580.0" y1="4" y2="122"/><text x="580.0" y="136" text-anchor="middle">30%</text><text x="0" y="23" class="lbl" data-i18n="ab_c2_a">Look once, at the end</text><rect class="mbar" x="250" y="8" width="50.6" height="22" rx="3"><title>Look once, at the end: 4.6% of A/A tests declared a winner</title></rect><text x="308.6" y="23" class="strong">4.6%</text><text x="0" y="59" class="lbl" data-i18n="ab_c2_b">Peek every day, stop at p < 0.05</text><rect class="bar s2" x="250" y="44" width="286.5" height="22" rx="3"><title>Peek every day, stop at p < 0.05: 26.1% of A/A tests declared a winner</title></rect><text x="544.5" y="59" class="strong">26.1%</text><text x="0" y="95" class="lbl" data-i18n="ab_c2_c">Peek every day, sequential boundary</text><rect class="bar s1" x="250" y="80" width="56.1" height="22" rx="3"><title>Peek every day, sequential boundary: 5.1% of A/A tests declared a winner</title></rect><text x="314.1" y="95" class="strong">5.1%</text></svg><p class="ci-cap" data-i18n="ab_f3_c">Control users split at random into two fake arms, 2,000 times, and checked daily for 28 days. The sequential rule only calls a winner when |z| beats 2.13 ÷ √(share of data seen), a boundary calibrated by simulation to keep the false-positive rate at 5%. It's the light band in the dashboard.</p></figure>
+  <h3 data-i18n="ab_h5c">The full scorecard</h3>
+  <figure class="ci-fig"><figcaption><span class="ci-fignum">FIG 4</span><strong data-i18n="ab_f4_t">B vs A on every metric in the plan</strong></figcaption><svg class="ci-chart" viewBox="0 0 640 206" role="img" aria-label="Relative difference B vs A with 95% confidence intervals, by metric"><line class="grid" x1="230.0" x2="230.0" y1="4" y2="182"/><text x="230.0" y="196" text-anchor="middle">-20%</text><line class="zero" x1="295.0" x2="295.0" y1="4" y2="182"/><text x="295.0" y="196" text-anchor="middle">0%</text><line class="grid" x1="360.0" x2="360.0" y1="4" y2="182"/><text x="360.0" y="196" text-anchor="middle">+20%</text><line class="grid" x1="425.0" x2="425.0" y1="4" y2="182"/><text x="425.0" y="196" text-anchor="middle">+40%</text><line class="grid" x1="490.0" x2="490.0" y1="4" y2="182"/><text x="490.0" y="196" text-anchor="middle">+60%</text><text x="0" y="18" class="lbl" data-i18n="ab_c3_kyc_approved">KYC approved</text><line class="whisk l1" x1="304.0" x2="313.6" y1="14" y2="14"/><circle class="dot s1" cx="308.8" cy="14" r="6"><title>KYC approved: +4% (+3% to +6%)</title></circle><text x="640" y="18" text-anchor="end" class="strong" data-i18n="ab_c3_v0">+4% (+3% to +6%)</text><text x="0" y="52" class="lbl" data-i18n="ab_c3_funded_14d">Funded within 14 days</text><line class="whisk l1" x1="337.3" x2="359.8" y1="48" y2="48"/><circle class="dot s1" cx="348.5" cy="48" r="6"><title>Funded within 14 days: +16% (+13% to +20%)</title></circle><text x="640" y="52" text-anchor="end" class="strong" data-i18n="ab_c3_v1">+16% (+13% to +20%)</text><text x="0" y="86" class="lbl" data-i18n="ab_c3_first_trade_14d">First trade within 14 days</text><line class="whisk l1" x1="429.1" x2="462.8" y1="82" y2="82"/><circle class="dot s1" cx="446.0" cy="82" r="6"><title>First trade within 14 days: +46% (+41% to +52%)</title></circle><text x="640" y="86" text-anchor="end" class="strong" data-i18n="ab_c3_v2">+46% (+41% to +52%)</text><text x="0" y="120" class="lbl" data-i18n="ab_c3_active_d61_90">Still trading, days 61–90</text><line class="whisk l1" x1="368.4" x2="398.8" y1="116" y2="116"/><circle class="dot s1" cx="383.6" cy="116" r="6"><title>Still trading, days 61–90: +27% (+23% to +32%)</title></circle><text x="640" y="120" text-anchor="end" class="strong" data-i18n="ab_c3_v3">+27% (+23% to +32%)</text><text x="0" y="154" class="lbl" data-i18n="ab_c3_rev_w">Revenue per sign-up, 90 days</text><line class="whisk zero" x1="264.3" x2="295.9" y1="150" y2="150"/><circle class="dot mbar" cx="280.1" cy="150" r="6"><title>Revenue per sign-up, 90 days: -5% (-9% to +0%)</title></circle><text x="640" y="154" text-anchor="end" class="strong" data-i18n="ab_c3_v4">-5% (-9% to +0%)</text></svg><p class="ci-cap" data-i18n="ab_f4_c">Relative difference with 95% confidence interval, intention-to-treat, all sign-ups. Blue: B clearly better. Grey: can't tell. Revenue is capped at the 99th percentile so a couple of whales can't swing the answer.</p><a class="ci-data" href="pricing-experiment/outputs/results_overall.csv" download><span data-i18n="ab_dl">Data (CSV) ↓</span></a></figure>
+  <h3 data-i18n="ab_h5d">Same offer, three different stories</h3>
+  <p data-i18n="ab_p5d">To get tighter intervals for free, I used regression adjustment (the idea behind CUPED): model revenue on things known <em>before</em> the user saw A or B (experience, stated deposit plans, platform, channel, country) and read the treatment effect from that model. It can't add bias, because those inputs can't be affected by the variant. Here it narrowed the revenue interval by 7%, worth about 16% more sample. The interaction test (does the effect differ by experience?) gives p &lt; 0.0001.</p>
+  <figure class="ci-fig"><figcaption><span class="ci-fignum">FIG 5</span><strong data-i18n="ab_f5_t">Revenue effect by experience</strong></figcaption><svg class="ci-chart" viewBox="0 0 640 172" role="img" aria-label="Difference in 90-day revenue per sign-up, B minus A, by experience, regression-adjusted"><line class="grid" x1="170.0" x2="170.0" y1="4" y2="148"/><text x="170.0" y="162" text-anchor="middle">−€9</text><line class="grid" x1="250.0" x2="250.0" y1="4" y2="148"/><text x="250.0" y="162" text-anchor="middle">−€6</text><line class="grid" x1="330.0" x2="330.0" y1="4" y2="148"/><text x="330.0" y="162" text-anchor="middle">−€3</text><line class="zero" x1="410.0" x2="410.0" y1="4" y2="148"/><text x="410.0" y="162" text-anchor="middle">0</text><line class="grid" x1="490.0" x2="490.0" y1="4" y2="148"/><text x="490.0" y="162" text-anchor="middle">+€3</text><text x="0" y="18" class="lbl" data-i18n="ab_c4_all">Everyone</text><line class="whisk zero" x1="378.8" x2="415.0" y1="14" y2="14"/><circle class="dot mbar" cx="396.9" cy="14" r="6"><title>Everyone: −€0.49 (−€1.17 to +€0.19)</title></circle><text x="640" y="18" text-anchor="end" class="strong" data-i18n="ab_c4_v0">−€0.49 (−€1.17 to +€0.19)</text><text x="0" y="52" class="lbl" data-i18n="ab_c4_beginner">Beginners</text><line class="whisk l1" x1="431.7" x2="467.3" y1="48" y2="48"/><circle class="dot s1" cx="449.5" cy="48" r="6"><title>Beginners: +€1.48 (+€0.81 to +€2.15)</title></circle><text x="640" y="52" text-anchor="end" class="strong" data-i18n="ab_c4_v1">+€1.48 (+€0.81 to +€2.15)</text><text x="0" y="86" class="lbl" data-i18n="ab_c4_some">Some experience</text><line class="whisk zero" x1="358.9" x2="424.4" y1="82" y2="82"/><circle class="dot mbar" cx="391.7" cy="82" r="6"><title>Some experience: −€0.69 (−€1.91 to +€0.54)</title></circle><text x="640" y="86" text-anchor="end" class="strong" data-i18n="ab_c4_v2">−€0.69 (−€1.91 to +€0.54)</text><text x="0" y="120" class="lbl" data-i18n="ab_c4_experienced">Experienced</text><line class="whisk l2" x1="195.4" x2="325.6" y1="116" y2="116"/><circle class="dot s2" cx="260.5" cy="116" r="6"><title>Experienced: −€5.61 (−€8.05 to −€3.16)</title></circle><text x="640" y="120" text-anchor="end" class="strong" data-i18n="ab_c4_v3">−€5.61 (−€8.05 to −€3.16)</text></svg><p class="ci-cap" data-i18n="ab_f5_c">Difference in 90-day revenue per sign-up, B minus A, regression-adjusted, 95% CI. Chance B is better: beginners &gt;99.9%, experienced &lt;0.1%.</p><a class="ci-data" href="pricing-experiment/outputs/adjusted_rev_w.csv" download><span data-i18n="ab_dl">Data (CSV) ↓</span></a></figure>
+  <p data-i18n="ab_p5e"><strong>Limits.</strong> 90 days is the window we can see; beginners only break even around day 66, so the long-term case relies on the habit sticking (hence the holdout). Revenue excludes the cost of serving clients. “Experience” is self-declared, so a few people who called themselves experts probably weren't. And this is one test in one month; March markets might not be typical.</p>
+</section>
+<section id="ab-s6">
+  <p class="eyebrow" data-i18n="ab_e6">06  Data and quality</p>
+  <h2 data-i18n="ab_h6">Trust the plumbing first</h2>
+  <p data-i18n="ab_p6">Five raw tables, loaded into DuckDB and cleaned in SQL into one row per sign-up with every metric in the plan. Each known problem is counted, handled and checked again; the pipeline stops if anything is left or revenue doesn't reconcile.</p>
+  <div class="ci-schema">
+    <div><b>users</b><span data-i18n="ab_sc1">One row per sign-up: platform, app version, country, channel, experience, stated deposit plans.</span></div>
+    <div><b>assignments</b><span data-i18n="ab_sc2">Server-side: which arm each user was put in. The source of truth.</span></div>
+    <div><b>exposures</b><span data-i18n="ab_sc3">App-side: when the user actually saw the welcome screen. Used only to check the plumbing.</span></div>
+    <div><b>events</b><span data-i18n="ab_sc4">Funnel events: KYC submitted and approved, first deposit (amount, method), first trade.</span></div>
+    <div><b>trades</b><span data-i18n="ab_sc5">User × day: trades, notional, commission and FX fee.</span></div>
+  </div>
+  <div class="ci-table-wrap"><table class="ci-table"><thead><tr><th data-i18n="ab_th1">Check</th><th class="num" data-i18n="ab_th2">Found in raw data</th><th class="num" data-i18n="ab_th3">Left in model</th><th data-i18n="ab_th4">Handling</th></tr></thead><tbody><tr><td data-i18n="ab_dq_duplicate_assignment_rows">Duplicate assignment rows (app retries)</td><td class="num">310</td><td class="num">0</td><td data-i18n="ab_dqh_duplicate_assignment_rows">Collapsed</td></tr><tr><td data-i18n="ab_dq_qa_test_accounts">QA testers in the experiment</td><td class="num">60</td><td class="num">0</td><td data-i18n="ab_dqh_qa_test_accounts">Excluded</td></tr><tr><td data-i18n="ab_dq_users_in_both_arms">Users assigned to both A and B (reinstalls)</td><td class="num">45</td><td class="num">0</td><td data-i18n="ab_dqh_users_in_both_arms">Excluded</td></tr><tr><td data-i18n="ab_dq_duplicate_events">Duplicate funnel events</td><td class="num">419</td><td class="num">0</td><td data-i18n="ab_dqh_duplicate_events">Removed</td></tr><tr><td data-i18n="ab_dq_deposits_keyed_in_cents">First deposits in cents (SEPA Instant, 14–17 Mar)</td><td class="num">194</td><td class="num">0</td><td data-i18n="ab_dqh_deposits_keyed_in_cents">Divided by 100</td></tr><tr><td data-i18n="ab_dq_events_before_signup">Events stamped before sign-up (device clock)</td><td class="num">84</td><td class="num">0</td><td data-i18n="ab_dqh_events_before_signup">Clamped to sign-up</td></tr><tr><td data-i18n="ab_dq_trades_without_deposit">Trades with no deposit</td><td class="num">0</td><td class="num">0</td><td data-i18n="ab_dqh_trades_without_deposit">None found</td></tr><tr><td data-i18n="ab_dq_users_without_assignment">Sign-ups never assigned to an arm</td><td class="num">0</td><td class="num">0</td><td data-i18n="ab_dqh_users_without_assignment">None found</td></tr></tbody></table></div>
+  <p data-i18n="ab_dqf"><strong>Also found:</strong> 38 B clients were charged commission inside their free month (€1,230 in total). Kept in revenue, since it's what they actually paid, and sent to billing for refunds.</p>
+  <h3 data-i18n="ab_h6b">Definitions and judgement calls</h3>
+  <ul>
+    <li data-i18n="ab_d1"><strong>Funded</strong> = first deposit within 14 days of sign-up. Both arms get exactly the same window.</li>
+    <li data-i18n="ab_d2"><strong>Revenue</strong> = commissions + FX fees in the 90 days after sign-up, capped at the 99th percentile (€156.69). <span class="ci-tag" data-i18n="ab_assume">ASSUMPTION</span></li>
+    <li data-i18n="ab_d3"><strong>Intention-to-treat</strong>: everyone counts in the arm the server assigned, whether or not their app logged the screen.</li>
+    <li data-i18n="ab_d4"><strong>Plan inputs</strong>: 33% baseline funding and a €40 revenue spread came from February's sign-ups. <span class="ci-tag" data-i18n="ab_assume">ASSUMPTION</span></li>
+    <li data-i18n="ab_d5"><strong>Experience</strong> is what the user said at sign-up, before seeing A or B, so it's safe to split on.</li>
+  </ul>
+</section>
+<section id="ab-s7">
+  <p class="eyebrow" data-i18n="ab_e7">07  Reproduce</p>
+  <h2 data-i18n="ab_h7">Run it yourself</h2>
+  <pre class="ci-code">pip install duckdb pandas numpy scipy
+python data/generate_data.py     # synthetic raw data (seed 11)
+python run_pipeline.py           # DuckDB model + quality checks, fails on bad data
+python analysis/analysis.py      # stats, outputs/*.csv, results.json, dashboard data
+python analysis/build_page.py    # rebuilds this page</pre>
+  <ul class="ci-files">
+    <li><a href="pricing-experiment/sql/01_staging.sql">sql/01_staging.sql</a><span data-i18n="ab_fl1">Cleaning, and why the server log wins</span></li>
+    <li><a href="pricing-experiment/sql/02_experiment_facts.sql">sql/02_experiment_facts.sql</a><span data-i18n="ab_fl2">One row per sign-up with every metric</span></li>
+    <li><a href="pricing-experiment/sql/03_quality_checks.sql">sql/03_quality_checks.sql</a><span data-i18n="ab_fl3">Data-quality checks and revenue reconciliation</span></li>
+    <li><a href="pricing-experiment/sql/04_dashboard_marts.sql">sql/04_dashboard_marts.sql</a><span data-i18n="ab_fl4">Aggregates behind the dashboard</span></li>
+    <li><a href="pricing-experiment/analysis/analysis.py">analysis/analysis.py</a><span data-i18n="ab_fl5">Power, SRM, A/A simulation, sequential boundary, regression adjustment</span></li>
+    <li><a href="pricing-experiment/dashboard.js">dashboard.js</a><span data-i18n="ab_fl6">The dashboard: plain JavaScript and SVG, stats recomputed live</span></li>
+    <li><a href="pricing-experiment/data/generate_data.py">data/generate_data.py</a><span data-i18n="ab_fl7">How the synthetic data is made, including the planted bugs</span></li>
+  </ul>
+</section>
+<section id="data" class="data-dl">
+<p class="eyebrow" data-i18n="dl_e">↓  Download the data</p>
+<h2 data-i18n="dl_h">Take the data and have a go yourself.</h2>
+<p data-i18n="dl_p">Every raw table behind this case study, as CSV, with the README and data dictionary. It's all made up by a seeded script, so you can check my numbers or go find your own. Fair warning: the data-quality traps I planted are still in there.</p>
+<div class="dl-card">
+<ul class="dl-files"><li><code>users.csv</code><span class="dl-rows">27,327 <span data-i18n="dl_rows">rows</span></span><span class="dl-desc" data-i18n="dl_ab_0">One row per sign-up: platform, app version, country, channel, experience</span></li><li><code>assignments.csv</code><span class="dl-rows">27,682 <span data-i18n="dl_rows">rows</span></span><span class="dl-desc" data-i18n="dl_ab_1">Server-side A/B assignment (with the retries and reinstalls left in)</span></li><li><code>exposures.csv</code><span class="dl-rows">26,296 <span data-i18n="dl_rows">rows</span></span><span class="dl-desc" data-i18n="dl_ab_2">App-side welcome-screen views, where the SRM hides</span></li><li><code>events.csv</code><span class="dl-rows">87,439 <span data-i18n="dl_rows">rows</span></span><span class="dl-desc" data-i18n="dl_ab_3">Funnel events: KYC, first deposit, first trade</span></li><li><code>trades.csv</code><span class="dl-rows">85,133 <span data-i18n="dl_rows">rows</span></span><span class="dl-desc" data-i18n="dl_ab_4">User × day: trades, commission, FX fee</span></li></ul>
+<a class="button dl-button" href="pricing-experiment/downloads/pricing-experiment-synthetic-data.zip" download><span data-i18n="dl_btn">Download all CSVs</span><span class="dl-size">.zip · 2.4 MB</span><span aria-hidden="true">↓</span></a>
+</div>
+</section>
+
+      <a class="button brief-button" href="../index.html#work"><span data-i18n="cs_all">See all case studies</span> <span>→</span></a>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="page-wrap footer-inner"><span>© <span id="year"></span> Gonzalo Jiménez Sauri</span><span class="dim" data-i18n="colophon">Colours: Tokyo Night · Type: Geist · Data: synthetic</span><a href="#top" data-i18n="back_top">Back to top ↑</a></div></footer>
+<script>window.I18N_ES = {
+"ab_k1": "más registros fondearon su cuenta en 14 días (32,8% → 38,2%)",
+"ab_k2": "de ingreso por registro a 90 días. El mes gratis no sale gratis",
+"ab_k3": "más de ingreso por cada principiante, pero −5,61 € por cada experto",
+"ab_k4": "de los tests A/A falsos «ganan» si miras cada día y paras con p < 0,05",
+"ab_k1_v": "+5,4 pp",
+"ab_k2_v": "-4,6%",
+"ab_k3_v": "+1,48 €",
+"ab_k4_v": "26%",
+"ab_dq_duplicate_assignment_rows": "Filas de asignación duplicadas (reintentos de la app)",
+"ab_dqh_duplicate_assignment_rows": "Agrupadas",
+"ab_dq_qa_test_accounts": "Testers de QA dentro del experimento",
+"ab_dqh_qa_test_accounts": "Excluidos",
+"ab_dq_users_in_both_arms": "Usuarios asignados a A y a B (reinstalaciones)",
+"ab_dqh_users_in_both_arms": "Excluidos",
+"ab_dq_duplicate_events": "Eventos del embudo duplicados",
+"ab_dqh_duplicate_events": "Eliminados",
+"ab_dq_deposits_keyed_in_cents": "Primeros depósitos en céntimos (SEPA Instant, 14–17 mar)",
+"ab_dqh_deposits_keyed_in_cents": "Divididos entre 100",
+"ab_dq_events_before_signup": "Eventos con fecha anterior al registro (reloj del móvil)",
+"ab_dqh_events_before_signup": "Ajustados al registro",
+"ab_dq_trades_without_deposit": "Operaciones sin depósito",
+"ab_dqh_trades_without_deposit": "Ninguna",
+"ab_dq_users_without_assignment": "Registros sin grupo asignado",
+"ab_dqh_users_without_assignment": "Ninguno",
+"ab_th1": "Comprobación",
+"ab_th2": "En datos brutos",
+"ab_th3": "Quedan en el modelo",
+"ab_th4": "Tratamiento",
+"ab_s1_bl0": "fondean en 14 días",
+"ab_s1_bl1": "hacen su 1.ª operación en 14 días",
+"ab_s1_bl2": "siguen operando en los días 61–90",
+"ab_s1_b0": "+5,4 pp",
+"ab_s1_b1": "+9,0 pp",
+"ab_s1_b2": "+6,0 pp",
+"ab_s1_h": "A todo el mundo le gusta lo gratis. La conversión subió en todos los frentes.",
+"ab_s1_p": "De 27.222 registros repartidos 50/50, el grupo del mes gratis fondeó más (38,2% vs 32,8%), operó antes y seguía ahí dos meses después. Todas estas diferencias están muy lejos de ser casualidad (p &lt; 0,001).",
+"ab_s1_so": "Si el encargo hubiera sido «consigue más clientes fondeados», habríamos terminado antes de comer. No lo era.",
+"ab_s2_bl0": "ingreso por registro, 90 días",
+"ab_s2_bl1": "vs control",
+"ab_s2_bl2": "mediana del primer depósito (métrica de control)",
+"ab_s2_b0": "−0,69 €",
+"ab_s2_b1": "-4,6%",
+"ab_s2_b2": "-8%",
+"ab_s2_h": "…pero el dinero no acompañó. Al menos, no para todos.",
+"ab_s2_p": "Treinta días de operaciones gratis son treinta días de comisiones que no cobras. En global, el ingreso por registro a 90 días fue 14,38 € frente a 15,07 €. El intervalo (−1,42 € a +0,04 €) apenas roza el cero, así que «está plano» es la lectura generosa. Además, los nuevos clientes hicieron primeros depósitos más pequeños.",
+"ab_s2_so": "Ganar en la métrica que se mueve rápido no es ganar en la que paga las facturas.",
+"ab_c5_x": "Días desde el registro",
+"ab_c5_fm": "mes gratis",
+"ab_c5_beginner": "Principiantes +1,42 €",
+"ab_c5_some": "Algo de experiencia −0,78 €",
+"ab_c5_experienced": "Expertos −7,14 €",
+"ab_c5_be": "los principiantes recuperan, día 66",
+"ab_dl": "Datos (CSV) ↓",
+"ab_f1_t": "Quién paga realmente el mes gratis",
+"ab_f1_c": "Ingreso acumulado por registro, B menos A. Por debajo de cero, el mes gratis sigue costando dinero. Los principiantes caen durante el mes gratis y luego remontan; los expertos nunca. Son medias brutas, por eso los valores finales difieren un poco de las cifras ajustadas y con tope de arriba.",
+"ab_s3_bl0": "por registro principiante",
+"ab_s3_bl1": "por registro experto",
+"ab_s3_bl2": "la diferencia entre grupos es real",
+"ab_s3_b0": "+1,48 €",
+"ab_s3_b1": "−5,61 €",
+"ab_s3_b2": "p &lt; 0,0001",
+"ab_s3_h": "Los principiantes lo devuelven hacia el día 66. Los expertos simplemente se embolsan las operaciones gratis.",
+"ab_s3_p": "Antes de lanzar dejamos por escrito que separaríamos los resultados por experiencia declarada, así que esto no es ir de pesca. A los principiantes el mes gratis les quita el miedo a que «las comisiones se coman mis 200 €»: fondean más, cogen el hábito y siguen operando cuando acaba. Los expertos iban a fondear igualmente; para ellos es solo un descuento.",
+"ab_s3_so": "La misma oferta, resultados opuestos. La media escondía las dos historias.",
+"ab_s4_bl0": "de los usuarios B en Android 4.12 quedaron registrados como expuestos",
+"ab_s4_bl1": "clientes cobrados durante su mes gratis (1.230 € a devolver)",
+"ab_s4_b0": "29%",
+"ab_s4_b1": "38",
+"ab_s4_h": "Dos bugs intentaron aguar la fiesta. Los controles pillaron los dos.",
+"ab_s4_p": "La herramienta de analítica mostraba un 48,8% de usuarios en B en vez del 50% (p = 0,0001). Un punto de diferencia parece poca cosa; con tantos usuarios es una sirena roja. El culpable: Android 4.12 se colgaba en la pantalla de bienvenida de B antes de registrar la visita. La asignación del servidor estaba bien, así que el análisis usa esa. Aparte, una regla de facturación cobró a algunos clientes de B durante su mes gratis.",
+"ab_s4_so": "Revisa las tuberías antes de leer los resultados. Luego lee los resultados.",
+"ab_pl0_k": "Hipótesis",
+"ab_pl0_v": "Un primer mes gratis quita el miedo a las comisiones: más registros nuevos fondean su cuenta y los clientes extra compensan con creces las comisiones que regalamos.",
+"ab_pl1_k": "Métrica principal",
+"ab_pl1_v": "Fondean en los 14 días siguientes al registro",
+"ab_pl2_k": "La métrica que decide",
+"ab_pl2_v": "Ingreso por registro a 90 días (comisiones + cambio de divisa)",
+"ab_pl3_k": "Métricas de control",
+"ab_pl3_v": "Tasa de KYC aprobado, mediana del primer depósito, sin errores de facturación",
+"ab_pl4_k": "Segmentación registrada antes",
+"ab_pl4_v": "Experiencia declarada: principiante / algo / experto",
+"ab_pl5_k": "Tamaño de muestra",
+"ab_pl5_v": "8.806 por grupo para detectar 2 pp sobre una base del 33%; 11.163 por grupo para 1,50 € de ingreso. α 0,05, potencia 80%.",
+"ab_pl6_k": "Duración",
+"ab_pl6_v": "Hacían falta 23 días, así que lo dejamos 28: cuatro semanas completas, para que cada día de la semana pese igual. Sin parar antes.",
+"ab_pl7_k": "Regla de decisión",
+"ab_pl7_v": "Lanzar si el ingreso por registro a 90 días no es peor que el control y la métrica principal mejora. Si los segmentos no coinciden, lanzar solo donde sale rentable.",
+"ab_armA_h": "3 € por operación, desde el primer día",
+"ab_armA_p": "El flujo de registro actual. Más la comisión del 0,25% por cambio de divisa en acciones fuera del euro.",
+"ab_armB_h": "Tus primeros 30 días de operaciones, gratis",
+"ab_armB_p": "El mismo flujo, con la oferta bien visible. Sin comisión durante 30 días tras el primer depósito y luego 3 €. La comisión de cambio se mantiene.",
+"ab_h1": "Un mes de operaciones gratis: ¿truco de crecimiento genial o regalo caro?",
+"ab_p1a": "Kumo Invest es una app ficticia para comprar acciones y ETF. Cobra 3 € por operación. El equipo de crecimiento estaba convencido de que un primer mes gratis haría que más registros nuevos fondearan su cuenta. Finanzas estaba convencido de que solo serviría para regalar dinero. Los dos tenían algo de razón.",
+"ab_p1b": "Así que hicimos un test A/B como es debido: cuatro semanas, un plan por escrito antes de lanzar y una lectura honesta al final. Esta página lo recorre entero: el plan, un dashboard con el que puedes jugar, lo que encontramos, la estadística de debajo y los dos bugs que casi nos engañan.",
+"ab_callout": "Todos los datos son sintéticos, creados con un script documentado. Kumo Invest no existe. Nada de esto procede de IG Group, Amazon, Nationale-Nederlanden, BBVA ni de ningún otro empleador, ni describe sus resultados.",
+"ab_h2": "Escríbelo antes de mirar",
+"ab_p2": "Cada registro nuevo entre el 2 y el 29 de marzo de 2026 fue asignado al azar a A o B por el servidor, al 50%. Todo lo de abajo se acordó antes de que el primer usuario viera nada, para que nadie pudiera mover la portería después. Ni siquiera yo.",
+"ab_h3": "El panel del experimento",
+"ab_p3": "Elige una métrica y un grupo, y arrastra el control a un día temprano para ver qué habrías concluido si hubieras parado ahí. Spoiler: los primeros días son muy convincentes y se equivocan bastante con el tamaño del efecto. Pasa el ratón por cualquier sitio para ver las cifras exactas.",
+"ab_h4": "Cuatro diapositivas para la reunión del lunes",
+"ab_p4": "Primero el titular, luego la evidencia y después qué significa. Tal y como lo presentaría de verdad.",
+"ab_h4b": "Entonces, ¿qué hacemos?",
+"ab_r1": "<strong>Lanzar el mes gratis solo para principiantes.</strong> Son unos 1.086 principiantes fondeados más y 21.633 € de ingreso extra a 90 días al mes, con el volumen de registros actual.",
+"ab_r2": "<strong>Mantener 3 € por operación para el resto.</strong> Lanzarlo a todos costaría unos 14.355 € al mes en ingreso a 90 días. Siguiente test para ellos: un gancho más barato, como las cinco primeras operaciones gratis.",
+"ab_r3": "<strong>Mantener un 10% de principiantes como grupo de control</strong> con 3 € durante un trimestre, para confirmar que la recuperación se mantiene más allá de 90 días. Y devolver el dinero a los 38 clientes a los que cobró el bug de facturación.",
+"ab_h5": "La estadística, sin rodeos",
+"ab_h5a": "Paso cero: ¿el reparto es de verdad 50/50?",
+"ab_p5a": "Un control de desajuste de reparto (SRM) es un test chi-cuadrado sobre cuántos usuarios cayeron en cada grupo. Asignaciones del servidor: 13.591 vs 13.631, p = 0,81. Bien. Exposiciones registradas por la app: 13.405 vs 12.788, p = 0,0001. Mal. Al separar por versión de la app, todo apuntaba a Android 4.12, entre su lanzamiento y el parche.",
+"ab_c1_fair": "reparto justo 50%",
+"ab_c1_v0": "50,8% · p = 0,45",
+"ab_c1_v1": "23,7% · p &lt; 0,0001",
+"ab_c1_v2": "49,8% · p = 0,70",
+"ab_c1_v3": "50,5% · p = 0,43",
+"ab_c1_v4": "50,2% · p = 0,82",
+"ab_c1_v5": "49,5% · p = 0,43",
+"ab_f2_t": "Encuentra la versión rota de la app",
+"ab_f2_c": "Porcentaje de exposiciones registradas que estaban en B, por versión de la app. Todas rondan el 50% menos una. Solución: analizar sobre la asignación del servidor (intención de tratar), que el fallo no podía tocar.",
+"ab_h5b": "Por qué no deberías mirar antes de tiempo (y cómo hacerlo con seguridad)",
+"ab_p5b": "El día 3, con solo 3.245 registros, el fondeo subía +7,0 pp con p &lt; 0,001. ¡Tentador! La respuesta final fue +5,4 pp: real, pero bastante menor. Los primeros resultados exageran. Y cuando no hay ningún efecto, mirar cada día y parar en el primer p &lt; 0,05 fabrica ganadores. Lo comprobé con 2.000 tests A/A falsos sobre el grupo de control:",
+"ab_c2_a": "Mirar una vez, al final",
+"ab_c2_b": "Mirar cada día, parar con p < 0,05",
+"ab_c2_c": "Mirar cada día, frontera secuencial",
+"ab_f3_t": "Con qué frecuencia «gana» un test sin efecto real",
+"ab_f3_c": "Usuarios de control repartidos al azar en dos grupos falsos, 2.000 veces, y revisados cada día durante 28 días. La regla secuencial solo declara un ganador cuando |z| supera 2,13 ÷ √(fracción de datos vista), una frontera calibrada por simulación para mantener los falsos positivos en el 5%. Es la banda clara del dashboard.",
+"ab_h5c": "El marcador completo",
+"ab_c3_kyc_approved": "KYC aprobado",
+"ab_c3_v0": "+4% (+3% a +6%)",
+"ab_c3_funded_14d": "Fondean en 14 días",
+"ab_c3_v1": "+16% (+13% a +20%)",
+"ab_c3_first_trade_14d": "1.ª operación en 14 días",
+"ab_c3_v2": "+46% (+41% a +52%)",
+"ab_c3_active_d61_90": "Siguen operando, días 61–90",
+"ab_c3_v3": "+27% (+23% a +32%)",
+"ab_c3_rev_w": "Ingreso por registro, 90 días",
+"ab_c3_v4": "-5% (-9% a +0%)",
+"ab_f4_t": "B vs A en todas las métricas del plan",
+"ab_f4_c": "Diferencia relativa con intervalo de confianza del 95%, por intención de tratar, todos los registros. Azul: B claramente mejor. Gris: no se puede saber. El ingreso tiene un tope en el percentil 99 para que un par de «ballenas» no decidan el resultado.",
+"ab_h5d": "La misma oferta, tres historias distintas",
+"ab_p5d": "Para estrechar los intervalos gratis usé ajuste por regresión (la idea detrás de CUPED): modelar el ingreso con datos conocidos <em>antes</em> de que el usuario viera A o B (experiencia, depósito previsto, plataforma, canal, país) y leer el efecto del tratamiento en ese modelo. No puede añadir sesgo, porque esas variables no pueden verse afectadas por la variante. Aquí estrechó el intervalo del ingreso un 7%, el equivalente a un 16% más de muestra. El test de interacción (¿el efecto cambia según la experiencia?) da p &lt; 0,0001.",
+"ab_c4_all": "Todos",
+"ab_c4_v0": "−0,49 € (−1,17 € a +0,19 €)",
+"ab_c4_beginner": "Principiantes",
+"ab_c4_v1": "+1,48 € (+0,81 € a +2,15 €)",
+"ab_c4_some": "Algo de experiencia",
+"ab_c4_v2": "−0,69 € (−1,91 € a +0,54 €)",
+"ab_c4_experienced": "Expertos",
+"ab_c4_v3": "−5,61 € (−8,05 € a −3,16 €)",
+"ab_f5_t": "Efecto en ingreso según experiencia",
+"ab_f5_c": "Diferencia en ingreso por registro a 90 días, B menos A, ajustada por regresión, IC 95%. Probabilidad de que B sea mejor: principiantes &gt;99,9%, expertos &lt;0,1%.",
+"ab_p5e": "<strong>Limitaciones.</strong> 90 días es lo que podemos ver; los principiantes no recuperan hasta el día 66 aproximadamente, así que el caso a largo plazo depende de que el hábito se mantenga (de ahí el grupo de control). El ingreso no descuenta el coste de atender a los clientes. La «experiencia» es declarada, así que alguno que se dijo experto probablemente no lo era. Y es un solo test en un solo mes; puede que los mercados de marzo no fueran los típicos.",
+"ab_h6": "Primero, fíate de las tuberías",
+"ab_p6": "Cinco tablas brutas, cargadas en DuckDB y limpiadas en SQL hasta una fila por registro con todas las métricas del plan. Cada problema conocido se cuenta, se trata y se vuelve a comprobar; el proceso se para si queda algo o si el ingreso no cuadra.",
+"ab_sc1": "Una fila por registro: plataforma, versión de la app, país, canal, experiencia, depósito previsto.",
+"ab_sc2": "Del servidor: a qué grupo se asignó cada usuario. La fuente de verdad.",
+"ab_sc3": "De la app: cuándo vio el usuario la pantalla de bienvenida. Solo sirve para revisar las tuberías.",
+"ab_sc4": "Eventos del embudo: KYC enviado y aprobado, primer depósito (importe, método), primera operación.",
+"ab_sc5": "Usuario × día: operaciones, nominal, comisión y cambio de divisa.",
+"ab_dqf": "<strong>También encontrado:</strong> a 38 clientes de B se les cobró comisión dentro de su mes gratis (1.230 € en total). Se mantiene en el ingreso, porque es lo que pagaron de verdad, y se ha pasado a facturación para devolverlo.",
+"ab_h6b": "Definiciones y decisiones de criterio",
+"ab_d1": "<strong>Fondea</strong> = primer depósito en los 14 días siguientes al registro. Los dos grupos tienen exactamente la misma ventana.",
+"ab_assume": "SUPUESTO",
+"ab_d2": "<strong>Ingreso</strong> = comisiones + cambio de divisa en los 90 días tras el registro, con tope en el percentil 99 (156,69 €). <span class=\"ci-tag\" data-i18n=\"ab_assume\">ASSUMPTION</span>",
+"ab_d3": "<strong>Intención de tratar</strong>: cada usuario cuenta en el grupo que le asignó el servidor, lo registrara su app o no.",
+"ab_d4": "<strong>Datos del plan</strong>: la base del 33% de fondeo y la dispersión de ingreso de 40 € salen de los registros de febrero. <span class=\"ci-tag\" data-i18n=\"ab_assume\">ASSUMPTION</span>",
+"ab_d5": "<strong>La experiencia</strong> es lo que el usuario declaró al registrarse, antes de ver A o B, así que es seguro segmentar por ella.",
+"ab_h7": "Ejecútalo tú mismo",
+"ab_fl1": "Limpieza, y por qué gana el registro del servidor",
+"ab_fl2": "Una fila por registro con todas las métricas",
+"ab_fl3": "Controles de calidad y conciliación de ingresos",
+"ab_fl4": "Agregados que alimentan el dashboard",
+"ab_fl5": "Potencia, SRM, simulación A/A, frontera secuencial, ajuste por regresión",
+"ab_fl6": "El dashboard: JavaScript y SVG puros, estadística recalculada en vivo",
+"ab_fl7": "Cómo se generan los datos sintéticos, con los bugs sembrados",
+"ab_dt0": "Rol",
+"ab_dd0": "Analista: diseño, análisis y presentación",
+"ab_dt1": "Público",
+"ab_dd1": "Responsables de crecimiento, finanzas y producto",
+"ab_dt2": "Herramientas",
+"ab_dd2": "SQL (DuckDB) · Python · SciPy · JavaScript/SVG",
+"ab_dt3": "Datos",
+"ab_dd3": "App de inversión sintética, mar–jun 2026",
+"ab_j1": "El encargo",
+"ab_j2": "El plan",
+"ab_j3": "Dashboard",
+"ab_j4": "Qué pasó",
+"ab_j5": "La estadística",
+"ab_j6": "Datos y calidad",
+"ab_j7": "Reprodúcelo",
+"ab_j8": "Descarga los datos",
+"ab_e1": "01  El encargo",
+"ab_e2": "02  El plan",
+"ab_e3": "03  El dashboard",
+"ab_e4": "04  Qué pasó",
+"ab_e5": "05  La estadística",
+"ab_e6": "06  Datos y calidad",
+"ab_e7": "07  Reprodúcelo",
+"ab_dash_tag": "Datos sintéticos · registros 2–29 mar 2026",
+"ab_hero_e": "Caso 04 · Fintech · test A/B de precios",
+"ab_status": "Versión 1 · dic 2026",
+"ab_synth": "Datos 100% sintéticos",
+"ab_title": "El experimento del mes gratis",
+"ab_lede": "Una app de inversión regaló a sus nuevos clientes un mes de operaciones gratis. Más gente se registró y fondeó. Pero ¿ganó dinero? Un test A/B completo, del plan a la decisión, con dos bugs cazados por el camino."
+};</script>
+<script src="pricing-experiment/dashboard-data.js"></script>
+<script src="pricing-experiment/dashboard.js"></script>
+<script src="../script.js"></script>
+<script src="../effects.js" defer></script>
+</body>
+</html>

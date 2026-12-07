@@ -254,8 +254,8 @@ def slide(n, key, h_en, h_es, big, body_en, body_es, so_en, so_es, chart=""):
             + E(key + "_p", body_en, body_es) + chart + '<div class="so">' + E(key + "_so", so_en, so_es) + "</div></article>")
 
 slides = (
- slide(1, "tc_s1", "Growth is real, but four in ten new traders are gone by month three.",
-       "El crecimiento es real, pero cuatro de cada diez nuevos traders se han ido al tercer mes.",
+ slide(1, "tc_s1", "Growth is real, but four in ten new traders have vanished by month three.",
+       "El crecimiento es real, pero cuatro de cada diez nuevos traders se han esfumado al tercer mes.",
        [(n_en(R["active_dec_2025"]), n_es(R["active_dec_2025"]), "active traders, Dec 2025", "traders activos, dic 2025"),
         (n_en(R["active_dec_2023"]), n_es(R["active_dec_2023"]), "active traders, Dec 2023", "traders activos, dic 2023"),
         (P(1 - R["retention_m3_all"]), Pes(1 - R["retention_m3_all"]), "stop trading within 3 months", "dejan de operar en 3 meses")],
@@ -279,13 +279,13 @@ slides = (
        "Los clientes que prueban más de un mercado en su primer mes se quedan mucho más tiempo.",
        [(P(b2["active_m6"]), Pes(b2["active_m6"]), "still trading at month 6 (2+ asset classes)", "siguen al mes 6 (2+ clases de activo)"),
         (P(b1["active_m6"]), Pes(b1["active_m6"]), "still trading at month 6 (one asset class)", "siguen al mes 6 (una clase de activo)")],
-       "This is a correlation, not proof: engaged clients both explore more and stay longer. It is still the best early signal the onboarding team can act on, and it is cheap to test.",
-       "Es una correlación, no una prueba: los clientes comprometidos exploran más y también se quedan más. Aun así, es la mejor señal temprana sobre la que puede actuar el equipo de onboarding, y probarlo es barato.",
+       "Fair warning: this is a correlation, not proof. Engaged clients explore more and stay longer anyway. Still, it's the best early signal the onboarding team can act on, and it's cheap to test.",
+       "Ojo: es una correlación, no una prueba. Los clientes comprometidos exploran más y también se quedan más. Aun así, es la mejor señal temprana sobre la que puede actuar el equipo de onboarding, y probarlo sale barato.",
        "So what: A/B test an onboarding journey that introduces a second market in the first two weeks, measured on month-3 retention.",
        "Conclusión: probar con un A/B un onboarding que presente un segundo mercado en las dos primeras semanas, medido por la retención al mes 3.",
        fig(2, "Breadth in the first month vs still trading at month 6", "Amplitud en el primer mes vs siguen operando al mes 6", breadth(),
            "Clients whose first trade was before June 2025. Correlation only.", "Clientes con primera operación antes de junio de 2025. Solo correlación.", "early_breadth_vs_m6.csv")),
- slide(4, "tc_s4", "Calls keep clients trading. Calling the right ones matters more.",
+ slide(4, "tc_s4", "Calls keep clients trading. Calling the right ones matters way more.",
        "Las llamadas retienen clientes. Elegir bien a quién llamar importa más.",
        [(f"+{PL['uplift']*100:.1f} pp", f"+{PL['uplift']*100:.1f} pp".replace(".", ","), "still trading after a call (randomised pilot)", "siguen operando tras una llamada (piloto aleatorizado)"),
         (P(TG["Model: risk × value"]), Pes(TG["Model: risk × value"]), "of revenue at risk, calling the model's top 20%", "de los ingresos en riesgo, llamando al 20% del modelo"),
@@ -298,16 +298,16 @@ slides = (
 
 body = f'''
 <section id="tc-s1">
-  <p class="eyebrow" data-i18n="tc_e1">01  The brief</p>
-  {E("tc_h1", "Where do good trading clients come from, and how do we keep them?", "¿De dónde vienen los buenos clientes de trading y cómo los retenemos?", "h2")}
-  {E("tc_p1a", "Northbridge Markets is a fictional online broker offering CFDs on FX, indices, commodities, shares and crypto. The marketing and client-management leads want one place to follow acquisition, activity and revenue, and three questions answered: which channels bring clients worth paying for, where clients drop off, and who the client team should call before they go quiet.", "Northbridge Markets es un bróker online ficticio que ofrece CFD sobre divisas, índices, materias primas, acciones y cripto. Los responsables de marketing y de gestión de clientes quieren un único sitio para seguir captación, actividad e ingresos, y responder a tres preguntas: qué canales traen clientes que compensan, dónde se pierden los clientes y a quién debería llamar el equipo antes de que dejen de operar.")}
-  {E("tc_p1b", "This case study shows the full workflow: a SQL model with data-quality checks, an interactive dashboard for day-to-day monitoring, a four-slide executive briefing, and a dormancy model tested against a randomised call pilot.", "Este caso muestra el proceso completo: un modelo SQL con controles de calidad, un dashboard interactivo para el seguimiento diario, un briefing ejecutivo de cuatro diapositivas y un modelo de inactividad contrastado con un piloto de llamadas aleatorizado.")}
-  {E("tc_callout", "All data is synthetic, generated by a documented script. Northbridge Markets does not exist. Nothing here comes from, or describes results at, IG Group, Amazon, Nationale-Nederlanden, BBVA or any other employer.", "Todos los datos son sintéticos, creados con un script documentado. Northbridge Markets no existe. Nada de esto procede de IG Group, Amazon, Nationale-Nederlanden, BBVA ni de ningún otro empleador, ni describe sus resultados.", "p", "callout")}
+  <p class="eyebrow" data-i18n="tc_e1">01  The ask</p>
+  {E("tc_h1", "Where do the good clients come from, and how do we stop them wandering off?", "¿De dónde vienen los buenos clientes y cómo evitamos que se vayan?", "h2")}
+  {E("tc_p1a", "Meet Northbridge Markets, an online broker I made up, offering CFDs on FX, indices, commodities, shares and crypto. The marketing and client-management leads want one place to keep an eye on acquisition, activity and revenue, plus answers to three questions: which channels bring clients worth paying for, where clients drop off, and who the team should call before they go quiet.", "Te presento a Northbridge Markets, un bróker online que me he inventado y que ofrece CFD sobre divisas, índices, materias primas, acciones y cripto. Los responsables de marketing y de gestión de clientes quieren un único sitio donde vigilar captación, actividad e ingresos, y respuesta a tres preguntas: qué canales traen clientes que compensan, dónde se pierden los clientes y a quién debería llamar el equipo antes de que se queden callados.")}
+  {E("tc_p1b", "It's the whole journey, start to finish: a SQL model with data-quality checks, a dashboard for the day-to-day, a four-slide briefing for the bosses, and a dormancy model put to the test against a randomised call pilot.", "Es el viaje completo, de principio a fin: un modelo SQL con controles de calidad, un dashboard para el día a día, un briefing de cuatro diapositivas para los jefes y un modelo de inactividad puesto a prueba con un piloto de llamadas aleatorizado.")}
+  {E("tc_callout", "All data is made up by a documented script. Northbridge Markets doesn't exist (sadly). Nothing here comes from, or describes results at, IG Group, Amazon, Nationale-Nederlanden, BBVA or any other employer.", "Todos los datos los inventa un script documentado. Northbridge Markets no existe (por desgracia). Nada de esto procede de IG Group, Amazon, Nationale-Nederlanden, BBVA ni de ningún otro empleador, ni describe sus resultados.", "p", "callout")}
 </section>
 <section id="tc-s2">
   <p class="eyebrow" data-i18n="tc_e2">02  The dashboard</p>
-  {E("tc_h2", "Client growth dashboard", "Dashboard de crecimiento de clientes", "h2")}
-  {E("tc_p2", "Built for a weekly review: pick a year, a country or one channel and every tile, chart and table updates. Hover any bar, point or cell for exact values. Click a channel to isolate it; click more to compare.", "Pensado para la revisión semanal: elige un año, un país o un canal y todos los indicadores, gráficos y tablas se actualizan. Pasa el ratón por cualquier barra, punto o celda para ver el valor exacto. Haz clic en un canal para aislarlo; en más para comparar.")}
+  {E("tc_h2", "Go on, have a play", "Venga, trastea un poco", "h2")}
+  {E("tc_p2", "Built for a weekly review, but have a play. Pick a year, a country or a channel and every tile, chart and table updates. Hover over any bar, point or cell for the exact number. Click a channel to isolate it, or click a few to compare.", "Pensado para la revisión semanal, pero juega todo lo que quieras. Elige un año, un país o un canal y todos los indicadores, gráficos y tablas se actualizan. Pasa el ratón por cualquier barra, punto o celda para ver la cifra exacta. Pulsa un canal para aislarlo, o varios para compararlos.")}
   <div class="tcg-dash" id="tcg-dash">
     <div class="tcg-dash-head"><strong>Northbridge Markets · Client growth</strong><span data-i18n="tc_dash_tag">Synthetic data · Jan 2023 – Dec 2025</span></div>
     <div class="tcg-filters"></div><div class="tcg-kpis"></div><div class="tcg-grid"></div><p class="tcg-note"></p>
@@ -315,11 +315,11 @@ body = f'''
   <noscript><p>The interactive dashboard needs JavaScript.</p></noscript>
 </section>
 <section id="tc-s3">
-  <p class="eyebrow" data-i18n="tc_e3">03  Executive briefing</p>
-  {E("tc_h3", "Four findings for the leadership meeting", "Cuatro conclusiones para el comité de dirección", "h2")}
-  {E("tc_p3", "Written as I would present them: the headline first, the evidence, then the decision it supports.", "Escritas como las presentaría: primero el titular, luego la evidencia y la decisión que respalda.")}
+  <p class="eyebrow" data-i18n="tc_e3">03  The five-minute version</p>
+  {E("tc_h3", "Four things the bosses need to hear", "Cuatro cosas que los jefes tienen que oír", "h2")}
+  {E("tc_p3", "Just how I'd present them in the room: headline first, then the evidence, then what we should actually do about it.", "Tal cual las presentaría en la sala: primero el titular, luego la evidencia y después qué deberíamos hacer.")}
   <div class="tcg-slides">{"".join(slides)}</div>
-  {E("tc_h3b", "Recommendations", "Recomendaciones", "h3")}
+  {E("tc_h3b", "What I'd do", "Lo que yo haría", "h3")}
   <ol class="ci-recs">
     {E("tc_r1", "<strong>Rebalance acquisition.</strong> Cap affiliate spend and move it to referral rewards and webinars, which fund more clients per euro and keep them longer. Re-negotiate affiliate deals to pay on 90-day activity.", "<strong>Reequilibrar la captación.</strong> Limitar la inversión en afiliados y pasarla a recompensas por recomendación y webinars, que fondean más clientes por euro y los retienen más. Renegociar con afiliados para pagar por actividad a 90 días.", "li")}
     {E("tc_r2", "<strong>Own the first 90 days.</strong> Track month-3 retention as a headline KPI next to new funded clients, and test an onboarding journey that introduces a second market early.", "<strong>Cuidar los primeros 90 días.</strong> Seguir la retención al mes 3 como KPI principal junto a los nuevos clientes fondeados, y probar un onboarding que presente pronto un segundo mercado.", "li")}
@@ -328,7 +328,7 @@ body = f'''
 </section>
 <section id="tc-s4">
   <p class="eyebrow" data-i18n="tc_e4">04  Data science</p>
-  {E("tc_h4", "Who will stop trading next quarter?", "¿Quién dejará de operar el próximo trimestre?", "h2")}
+  {E("tc_h4", "Who's going to go quiet next quarter?", "¿Quién se va a quedar callado el próximo trimestre?", "h2")}
   {E("tc_p4a", f"Target: a client who traded in the snapshot month and then makes no trade in the next three months. Features are built in SQL as of each snapshot date, so the model never sees the future. It is trained on six quarter-end snapshots ({M['train_snapshots'][0]} to {M['train_snapshots'][-1]}, {n_en(M['n_train'])} rows) and tested out of time on {M['test_snapshot']} ({n_en(M['n_test'])} clients, {P(M['base_rate_test'])} went dormant).", f"Objetivo: un cliente que operó en el mes de corte y no hace ninguna operación en los tres meses siguientes. Las variables se calculan en SQL a fecha de cada corte, así que el modelo nunca ve el futuro. Se entrena con seis cortes trimestrales ({M['train_snapshots'][0]} a {M['train_snapshots'][-1]}, {n_es(M['n_train'])} filas) y se prueba fuera de periodo en {M['test_snapshot']} ({n_es(M['n_test'])} clientes, el {Pes(M['base_rate_test'])} quedó inactivo).")}
   {fig(3, "Model accuracy on an unseen quarter", "Precisión del modelo en un trimestre no visto", auc_bars(),
        f"AUC on the out-of-time test set. Gradient boosting was only {M['auc_gbm']-M['auc_logistic']:.3f} better, so I kept the logistic regression: it is easier to explain to the client team and to monitor.",
@@ -337,14 +337,14 @@ body = f'''
        f"Predicted (orange line) vs actual (blue bar) dormancy by risk decile. The top decile is {M['top_decile_lift']:.1f}× the average rate; the top three deciles hold {P(M['top3_deciles_capture'])} of the clients who went dormant.",
        f"Inactividad prevista (línea naranja) vs real (barra azul) por decil de riesgo. El decil superior multiplica por {dec(M['top_decile_lift'],1)[1]} la tasa media; los tres deciles superiores concentran el {Pes(M['top3_deciles_capture'])} de los clientes que quedaron inactivos.", "model_calibration_by_decile.csv")}
   {fig(5, "What drives the prediction", "Qué impulsa la predicción", importance(),
-       "Low recent trading, a high share of deposits withdrawn and low lifetime revenue push risk up. Withdrawals are the most actionable signal: a client cashing out is a client about to leave.",
-       "Poca operativa reciente, una gran parte de los depósitos retirada y pocos ingresos acumulados elevan el riesgo. Las retiradas son la señal más accionable: un cliente que retira su dinero es un cliente a punto de irse.", "feature_importance.csv")}
+       "Low recent trading, a big chunk of deposits withdrawn and low lifetime revenue all push risk up. Withdrawals are the most useful signal: a client cashing out is a client with one foot out the door.",
+       "Poca operativa reciente, gran parte de los depósitos retirada y pocos ingresos acumulados elevan el riesgo. Las retiradas son la señal más útil: un cliente que saca su dinero es un cliente con un pie fuera.", "feature_importance.csv")}
   {E("tc_h4b", "Turning the score into a call list", "De la puntuación a la lista de llamadas", "h3")}
-  {E("tc_p4b", "A good model is not the goal; reaching the revenue at risk is. Expected value at risk = probability of going dormant × last-quarter revenue. Ranking by that reaches far more of the revenue that actually went dormant than ranking by risk alone, or than the simple rule of calling the least active clients.", "El objetivo no es un buen modelo, sino llegar a los ingresos en riesgo. Valor esperado en riesgo = probabilidad de quedar inactivo × ingresos del último trimestre. Ordenar por eso llega a muchos más ingresos realmente perdidos que ordenar solo por riesgo o que la regla simple de llamar a los menos activos.")}
+  {E("tc_p4b", "A shiny model isn't the point; reaching the revenue at risk is. Expected value at risk = probability of going dormant × last-quarter revenue. Ranking by that reaches far more of the revenue that actually went dormant than ranking by risk alone, or than the simple rule of calling the least active clients.", "La gracia no es tener un modelo bonito, sino llegar a los ingresos en riesgo. Valor esperado en riesgo = probabilidad de quedar inactivo × ingresos del último trimestre. Ordenar por eso llega a muchos más ingresos realmente perdidos que ordenar solo por riesgo o que la regla simple de llamar a los menos activos.")}
   {fig(6, "Revenue at risk reached, by targeting method", "Ingresos en riesgo alcanzados, por método de selección", capture(),
        "Test quarter. Y axis: share of the last-quarter revenue of clients who then went dormant. The dashed line is random calling.",
        "Trimestre de test. Eje Y: % de los ingresos del último trimestre de los clientes que después quedaron inactivos. La línea discontinua es llamar al azar.", "call_targeting_capture.csv")}
-  {E("tc_h4c", "Does a call actually help? A randomised pilot", "¿Sirve realmente una llamada? Un piloto aleatorizado", "h3")}
+  {E("tc_h4c", "But does a call actually help? Let's test it", "Pero ¿sirve de algo una llamada? Pongámoslo a prueba", "h3")}
   {E("tc_p4c", f"Each month from {MO_EN[0]} to {MO_EN[1]}, clients whose trading fell below half of their recent average were flagged and split 50/50 at random into a call group and a control group. {P(PL['answer_rate'])} of calls were answered. Outcome: any trade in the following two months.", f"Cada mes de {MO_ES[0]} a {MO_ES[1]}, los clientes cuya operativa cayó por debajo de la mitad de su media reciente se marcaron y se repartieron al azar, 50/50, entre grupo con llamada y grupo de control. Se contestó el {Pes(PL['answer_rate'])} de las llamadas. Resultado: alguna operación en los dos meses siguientes.")}
   {fig(7, "Retention-call pilot result", "Resultado del piloto de llamadas", pilot(),
        f"Intention-to-treat: everyone assigned to a call counts, answered or not. Two-sided p = {PL['p_value']:.2f}. Scaled to answered calls only, the effect is about +{PL['uplift_if_answered']*100:.0f} pp. The revenue effect over three months (€{PL['rev_uplift_3m']:+.0f} per client, 95% CI €{PL['rev_ci95'][0]:.0f} to €{PL['rev_ci95'][1]:.0f}) is not distinguishable from zero at this sample size.",
@@ -352,8 +352,8 @@ body = f'''
   {E("tc_p4d", "<strong>Limits.</strong> One test quarter; calls in the pilot also touched some test-quarter clients; revenue is before cost to serve; and the call effect is assumed to be the same for every client. Next step: a larger pilot that assigns calls by model score, to estimate the effect per risk band (uplift modelling).", "<strong>Limitaciones.</strong> Un único trimestre de test; algunas llamadas del piloto afectaron a clientes del trimestre de test; los ingresos son antes del coste de servicio; y se asume el mismo efecto de la llamada para todos. Siguiente paso: un piloto mayor que asigne llamadas según la puntuación del modelo, para estimar el efecto por tramo de riesgo (uplift modelling).")}
 </section>
 <section id="tc-s5">
-  <p class="eyebrow" data-i18n="tc_e5">05  Data and quality</p>
-  {E("tc_h5", "A model the numbers can be trusted from", "Un modelo del que fiarse", "h2")}
+  <p class="eyebrow" data-i18n="tc_e5">05  Under the hood</p>
+  {E("tc_h5", "Numbers you can trust (because I checked)", "Cifras de fiar (porque las comprobé)", "h2")}
   {E("tc_p5", "Six raw tables, loaded into DuckDB and cleaned in SQL into a client-month fact table and small marts that the dashboard reads. Every known problem in the raw data is counted, handled and then checked again; the pipeline stops if any check fails or revenue does not reconcile.", "Seis tablas brutas, cargadas en DuckDB y limpiadas en SQL hasta una tabla de hechos cliente-mes y pequeños marts que lee el dashboard. Cada problema conocido en los datos brutos se cuenta, se trata y se vuelve a comprobar; el pipeline se detiene si falla algún control o si los ingresos no cuadran.")}
   <div class="ci-schema">
     <div><b>clients</b>{E("tc_sc1", "One row per registration: channel, country, experience, platform, KYC, first deposit and first trade dates.", "Una fila por registro: canal, país, experiencia, plataforma, KYC, fechas de primer depósito y primera operación.", "span")}</div>
@@ -374,7 +374,7 @@ body = f'''
   </ul>
 </section>
 <section id="tc-s6">
-  <p class="eyebrow" data-i18n="tc_e6">06  Reproduce</p>
+  <p class="eyebrow" data-i18n="tc_e6">06  Run it yourself</p>
   {E("tc_h6", "Run it yourself", "Ejecútalo tú mismo", "h2")}
   <pre class="ci-code">pip install duckdb pandas numpy scikit-learn
 python data/generate_data.py     # synthetic raw data (seed 7)
@@ -406,8 +406,8 @@ for i, (a, b, c, d) in enumerate([("Role", "", "Rol", "Analista, de principio a 
 jump = [("tc_j1", "The brief", "El encargo", 1), ("tc_j2", "Dashboard", "Dashboard", 2), ("tc_j3", "Executive briefing", "Briefing ejecutivo", 3),
         ("tc_j4", "Data science", "Ciencia de datos", 4), ("tc_j5", "Data and quality", "Datos y calidad", 5), ("tc_j6", "Reproduce", "Reprodúcelo", 6), ("tc_j7", "Download the data", "Descarga los datos", "data")]
 for k, en, es, _ in jump: ES[k] = es
-ES.update({"tc_e1": "01  El encargo", "tc_e2": "02  El dashboard", "tc_e3": "03  Briefing ejecutivo", "tc_e4": "04  Ciencia de datos",
-           "tc_e5": "05  Datos y calidad", "tc_e6": "06  Reprodúcelo", "tc_dash_tag": "Datos sintéticos · ene 2023 – dic 2025",
+ES.update({"tc_e1": "01  La petición", "tc_e2": "02  El dashboard", "tc_e3": "03  La versión en cinco minutos", "tc_e4": "04  Ciencia de datos",
+           "tc_e5": "05  Bajo el capó", "tc_e6": "06  Ejecútalo tú", "tc_dash_tag": "Datos sintéticos · ene 2023 – dic 2025",
            "tc_hero_e": "CASE STUDY / TRADING · CLIENTS · MARKETING", "tc_status": "Versión 1 · dic 2026", "tc_synth": "Datos 100% sintéticos",
            "tc_title": "Crecimiento y retención de clientes"})
 ES["tc_hero_e"] = "Caso 01 · Trading · bróker online"
@@ -422,6 +422,9 @@ html = f'''<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1a1b26">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <meta name="description" content="Client Growth &amp; Retention: a trading-client analytics case study by Gonzalo Jiménez Sauri. Interactive dashboard, executive briefing, dormancy model and a randomised retention-call pilot, all on synthetic data.">
   <title>Client Growth &amp; Retention — Gonzalo Jiménez Sauri</title>
   <script>(function(){{try{{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;var l=localStorage.getItem('lang');if(!l)l=(navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en';document.documentElement.lang=l;}}catch(e){{}}}})();</script>
@@ -437,7 +440,7 @@ html = f'''<!doctype html>
 <body>
 <header class="topbar">
   <div class="page-wrap topbar-inner">
-    <a class="brand" href="../index.html" aria-label="Gonzalo Jiménez Sauri, home"><span class="brand-name">Gonzalo Jiménez Sauri</span><span class="caret" aria-hidden="true"></span></a>
+    <a class="brand" href="../index.html" aria-label="Gonzalo Jiménez Sauri, home"><span class="logo" aria-hidden="true"><i>&lt;</i>g<b>.</b>j<b>.</b>s<em>/</em><i>&gt;</i></span><span class="brand-name">Gonzalo Jiménez Sauri</span><span class="caret" aria-hidden="true"></span></a>
     <nav aria-label="Main navigation">
       <a href="../index.html#work" data-i18n="nav_work">Work</a>
       <a href="../index.html#about" data-i18n="nav_about">About</a>
@@ -455,7 +458,7 @@ html = f'''<!doctype html>
     <a href="../index.html#work" class="back-link" data-i18n="cs_back">← All case studies</a>
     <p class="eyebrow" data-i18n="tc_hero_e">Case study 01 · Trading · online broker</p>
     <h1 data-i18n="tc_title">Client Growth &amp; Retention</h1>
-    {E("tc_lede", "An interactive client dashboard for an online broker, an executive briefing on where growth comes from and where it leaks, and a model that tells the client team who to call first.", "Un dashboard interactivo de clientes para un bróker online, un briefing ejecutivo sobre de dónde viene el crecimiento y dónde se pierde, y un modelo que indica al equipo a quién llamar primero.", "p", "project-lede")}
+    {E("tc_lede", "A dashboard for poking around an online broker's clients, a quick briefing on where growth comes from (and where it leaks out), and a model that tells the client team who to call first.", "Un dashboard para curiosear entre los clientes de un bróker online, un briefing rápido sobre de dónde viene el crecimiento (y por dónde se escapa) y un modelo que le dice al equipo a quién llamar primero.", "p", "project-lede")}
     <div class="brief-status"><span><i></i> <span data-i18n="tc_status">Version 1 · Dec 2026</span></span><span data-i18n="tc_synth">100% synthetic data</span></div>
     {kpi_html}
   </section>
@@ -472,7 +475,7 @@ html = f'''<!doctype html>
     </div>
   </section>
 </main>
-<footer class="footer"><div class="page-wrap footer-inner"><span>© <span id="year"></span> Gonzalo Jiménez Sauri</span><span class="dim" data-i18n="colophon">Colours: Tokyo Night · Type: Geist · Data: synthetic</span><a href="#top" data-i18n="back_top">Back to top ↑</a></div></footer>
+<footer class="footer"><div class="page-wrap footer-inner"><span>© <span id="year"></span> Gonzalo Jiménez Sauri</span><span class="dim" data-i18n="colophon">Colours: Tokyo Night · Type: Geist · Data: 100% made up</span><a href="#top" data-i18n="back_top">Back to top ↑</a></div></footer>
 <script>window.I18N_ES = {json.dumps(ES, ensure_ascii=False, indent=0)};</script>
 <script src="trading-client-growth/dashboard-data.js"></script>
 <script src="trading-client-growth/dashboard.js"></script>
