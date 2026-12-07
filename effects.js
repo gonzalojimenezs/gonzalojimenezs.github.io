@@ -29,7 +29,7 @@
   /* ---------- 1. Command palette ---------- */
   var cmds = [
     { en: 'Case study: Client Growth & Retention (trading)', es: 'Caso: Crecimiento y retención de clientes (trading)', href: base + 'projects/trading-client-growth.html', k: 'trading broker dashboard model' },
-    { en: 'Case study: Policyholder Retention (insurance)', es: 'Caso: Retención de asegurados (seguros)', href: base + 'projects/insurance-retention.html', k: 'insurance seguros renewal' },
+    { en: 'Case study: Client Retention (insurance)', es: 'Caso: Retención de clientes (seguros)', href: base + 'projects/insurance-retention.html', k: 'insurance seguros renewal' },
     { en: 'Case study: Customer Intelligence (retail)', es: 'Caso: Inteligencia de clientes (retail)', href: base + 'projects/customer-intelligence.html', k: 'customer cltv segmentation retail' },
     { en: 'All case studies', es: 'Todos los casos', href: base + 'index.html#work', k: 'work projects' },
     { en: 'How I work', es: 'Cómo trabajo', href: base + 'index.html#about', k: 'about' },
