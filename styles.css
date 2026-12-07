@@ -75,6 +75,8 @@ html[lang="en"] .lang-toggle [data-lang="en"],html[lang="es"] .lang-toggle [data
 .place.madrid::before{border-color:var(--accent);background:var(--accent)}
 .cc-work{height:118px;margin-top:46px}
 .cc-work .cc-lane-name{top:-2px}
+.cc-side{height:34px}
+.cc-side .cc-lane-name{top:-2px}
 .cc-study{height:34px}
 .cc-study .cc-lane-name{top:-3px}
 .seg{position:absolute;top:0;left:calc(var(--l)*1%);width:calc(var(--w)*1%);height:12px;border-radius:3px;background:var(--seg,var(--c1));transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
@@ -84,10 +86,21 @@ html[lang="en"] .lang-toggle [data-lang="en"],html[lang="es"] .lang-toggle [data
 .seg-name,.seg-note{background:var(--bg);padding-right:6px}
 .seg-name{top:20px;font:500 14px var(--sans);color:var(--text)}
 .seg-note{top:44px;font-size:11.5px;line-height:1.5;color:var(--soft);white-space:normal;width:max(100%,190px);max-width:330px}
-.c-bbva{--seg:var(--c1)}
-.c-nn{--seg:var(--c3)}
-.c-ig{--seg:var(--c4)}
-.c-intern{--seg:var(--c5);opacity:.85}
+/* Company colours: each brand's hue, tuned in OKLCH to Tokyo Night's lightness/chroma.
+   Dark: L .56–.83, C .12–.20 (like the TN accents). Light: darker, all >=3:1 on the page bg.
+   Same-family pairs are split by hue + lightness: Santander true red vs IG rose red, Canvia burnt orange vs NN amber orange. */
+.career-chart{--b-santander:#ed4b43;--b-tarju:#5ee1ca;--b-canvia:#f38042;--b-bbva:#4571c6;--b-nn:#ffb066;--b-ig:#f67591}
+[data-theme="light"] .career-chart{--b-santander:#d01d21;--b-tarju:#008f7d;--b-canvia:#ca5b10;--b-bbva:#1d438c;--b-nn:#c06a00;--b-ig:#cd285e}
+.c-santander{--seg:var(--b-santander)}
+.c-canvia{--seg:var(--b-canvia)}
+.c-tarju{--seg:var(--b-tarju)}
+.c-bbva{--seg:var(--b-bbva)}
+.c-nn{--seg:var(--b-nn)}
+.c-ig{--seg:var(--b-ig)}
+.c-intern{opacity:.9}
+.seg.side{height:12px;top:0}
+.seg.side .seg-name{top:-3px;left:calc(100% + 10px);font:500 13px var(--sans);color:var(--soft)}
+.seg.side .seg-name small{font:400 11.5px var(--mono);color:var(--muted)}
 .c-intern .seg-name{font-size:13px;color:var(--soft)}
 .seg.above .seg-name,.seg.above .seg-note{left:auto;right:0;text-align:right;white-space:nowrap;width:auto;max-width:none}
 .seg.above .seg-name{top:auto;bottom:38px}
