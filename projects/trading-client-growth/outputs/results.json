@@ -1,0 +1,236 @@
+{
+ "registrations": 19402,
+ "funded": 6533,
+ "first_trade": 5870,
+ "funding_rate": 0.33671786413771776,
+ "revenue_total": 3176155.477,
+ "active_dec_2025": 1772,
+ "active_dec_2023": 969,
+ "revenue_2025": 1461856.187,
+ "revenue_2024": 1135438.8499999999,
+ "channels": [
+  {
+   "channel": "paid_search",
+   "registrations": 3098,
+   "funding_rate": 0.3496,
+   "spend_eur": 122691.33,
+   "cac_eur": 113.2884,
+   "revenue_12m_per_funded": 426.0755,
+   "ltv_to_cac_12m": 3.761,
+   "payback_months": 2,
+   "share_of_funded": 0.2655
+  },
+  {
+   "channel": "affiliates",
+   "registrations": 2534,
+   "funding_rate": 0.3224,
+   "spend_eur": 201726.73,
+   "cac_eur": 246.9115,
+   "revenue_12m_per_funded": 296.8263,
+   "ltv_to_cac_12m": 1.2022,
+   "payback_months": 7,
+   "share_of_funded": 0.1989
+  },
+  {
+   "channel": "social_ads",
+   "registrations": 2337,
+   "funding_rate": 0.2217,
+   "spend_eur": 70035.01,
+   "cac_eur": 135.2027,
+   "revenue_12m_per_funded": 272.685,
+   "ltv_to_cac_12m": 2.0169,
+   "payback_months": 4,
+   "share_of_funded": 0.1266
+  },
+  {
+   "channel": "organic",
+   "registrations": 1648,
+   "funding_rate": 0.4029,
+   "spend_eur": 20532.1,
+   "cac_eur": 30.9218,
+   "revenue_12m_per_funded": 566.7471,
+   "ltv_to_cac_12m": 18.3284,
+   "payback_months": 1,
+   "share_of_funded": 0.163
+  },
+  {
+   "channel": "webinars",
+   "registrations": 1181,
+   "funding_rate": 0.3912,
+   "spend_eur": 37006.2,
+   "cac_eur": 80.1,
+   "revenue_12m_per_funded": 555.3959,
+   "ltv_to_cac_12m": 6.9338,
+   "payback_months": 2,
+   "share_of_funded": 0.1137
+  },
+  {
+   "channel": "referral",
+   "registrations": 1068,
+   "funding_rate": 0.5037,
+   "spend_eur": 19102.04,
+   "cac_eur": 35.5057,
+   "revenue_12m_per_funded": 684.1554,
+   "ltv_to_cac_12m": 19.2689,
+   "payback_months": 1,
+   "share_of_funded": 0.1323
+  }
+ ],
+ "retention_m3_all": 0.6101461262751585,
+ "retention_m12_all": 0.2961124896608768,
+ "retention_m3": {
+  "paid_search": 0.6403,
+  "affiliates": 0.4497,
+  "social_ads": 0.4559,
+  "organic": 0.6951,
+  "webinars": 0.7115,
+  "referral": 0.7458
+ },
+ "retention_m12": {
+  "paid_search": 0.3024,
+  "affiliates": 0.1628,
+  "social_ads": 0.1432,
+  "organic": 0.3568,
+  "webinars": 0.4135,
+  "referral": 0.4538
+ },
+ "breadth": [
+  {
+   "breadth": "1 asset class",
+   "clients": 2029,
+   "active_m6": 0.3337
+  },
+  {
+   "breadth": "2+ asset classes",
+   "clients": 2530,
+   "active_m6": 0.5854
+  }
+ ],
+ "model": {
+  "train_snapshots": [
+   "2023-12-31",
+   "2024-03-31",
+   "2024-06-30",
+   "2024-09-30",
+   "2024-12-31",
+   "2025-03-31"
+  ],
+  "test_snapshot": "2025-09-30",
+  "n_train": 7557,
+  "n_test": 1663,
+  "base_rate_test": 0.11304870715574264,
+  "auc_logistic": 0.8188460151460512,
+  "auc_gbm": 0.8261990623873062,
+  "auc_rule_low_trading": 0.7265362423368193,
+  "chosen": "logistic",
+  "brier": 0.0814673042077816,
+  "top_decile_rate": 0.49700598802395207,
+  "top_decile_lift": 4.396388074914001,
+  "top3_deciles_capture": 0.6914893617021277
+ },
+ "importance": [
+  {
+   "feature": "revenue_lifetime_log",
+   "auc_drop": 0.1249
+  },
+  {
+   "feature": "trades_l3m_log",
+   "auc_drop": 0.1196
+  },
+  {
+   "feature": "withdrawal_ratio_l3m",
+   "auc_drop": 0.1055
+  },
+  {
+   "feature": "tenure_months",
+   "auc_drop": 0.0428
+  },
+  {
+   "feature": "acquisition_channel",
+   "auc_drop": 0.018
+  },
+  {
+   "feature": "active_months_l3m",
+   "auc_drop": 0.012
+  },
+  {
+   "feature": "revenue_l3m_log",
+   "auc_drop": 0.0039
+  },
+  {
+   "feature": "experience",
+   "auc_drop": 0.0032
+  }
+ ],
+ "logit_coefs": {
+  "n__tenure_months": 0.39290998396993615,
+  "n__trades_l3m_log": -0.841265312261016,
+  "n__trades_prev3m_log": 0.09373331786140046,
+  "n__trade_trend": -0.007794102859359821,
+  "n__active_months_l3m": 0.32471319610867305,
+  "n__asset_classes_l3m": -0.021245072454955934,
+  "n__revenue_l3m_log": 0.22193597963926895,
+  "n__revenue_lifetime_log": -0.8067924146735388,
+  "n__pnl_to_deposits_l3m": -0.14970578470601542,
+  "n__days_since_last_trade": 0.1163301886386446,
+  "n__deposits_l3m_log": 0.07874710486044746,
+  "n__withdrawal_ratio_l3m": 0.7044227264449736,
+  "n__net_funding_eur_log": 0.08016954725236967,
+  "c__acquisition_channel_affiliates": 0.4002610926301049,
+  "c__acquisition_channel_organic": 0.003810674247755955,
+  "c__acquisition_channel_paid_search": 0.0364971740272687,
+  "c__acquisition_channel_referral": -0.3969952347961645,
+  "c__acquisition_channel_social_ads": 0.29272903734328115,
+  "c__acquisition_channel_webinars": -0.33755911064406385,
+  "c__experience_beginner": 0.21775703760507178,
+  "c__experience_experienced": -0.13951779079740945,
+  "c__experience_intermediate": -0.07949561399951013,
+  "c__platform_mobile": -0.0072747990889982005,
+  "c__platform_web": 0.006018431897142252,
+  "c__age_band_18-24": 0.03508687473993252,
+  "c__age_band_25-34": -0.02819383972725017,
+  "c__age_band_35-44": -0.03707618553655475,
+  "c__age_band_45-54": 0.12950492685153317,
+  "c__age_band_55+": -0.1005781435194876
+ },
+ "targeting": {
+  "Model: risk \u00d7 value": 0.48492682008677207,
+  "Model: risk only": 0.37325607529482013,
+  "Rule: least trading": 0.17538321273677548,
+  "Random": 0.2
+ },
+ "revenue_at_risk_q": 12591.57,
+ "pilot": {
+  "n_call": 462,
+  "n_control": 470,
+  "active_call": 0.9177489177489178,
+  "active_control": 0.8765957446808511,
+  "uplift": 0.04115317306806665,
+  "ci95": [
+   0.0022704969110891385,
+   0.08003584922504417
+  ],
+  "p_value": 0.03803741452705589,
+  "answer_rate": 0.5844155844155844,
+  "uplift_if_answered": 0.07041765169424738,
+  "rev_uplift_3m": 6.894574375978635,
+  "rev_ci95": [
+   -28.851759248149904,
+   42.640908000107174
+  ],
+  "months": [
+   "2025-03",
+   "2025-04",
+   "2025-05",
+   "2025-06",
+   "2025-07",
+   "2025-08"
+  ]
+ },
+ "hidden_type_mean_risk": {
+  "bonus_hunter": 0.263,
+  "casual": 0.177,
+  "engaged": 0.091,
+  "high_value": 0.056
+ }
+}

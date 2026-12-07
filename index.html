@@ -3,58 +3,283 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0d12">
-  <meta name="description" content="Gonzalo Jiménez Sauri, Senior Data Analyst in Madrid: commercial, sales and marketing analytics with SQL, Python and Power BI.">
+  <meta name="theme-color" content="#1a1b26">
+  <meta name="description" content="Gonzalo Jiménez Sauri, Senior Data Analyst in Madrid: commercial, sales and marketing analytics in banking, insurance and trading, with SQL, Python and BI.">
   <title>Gonzalo Jiménez Sauri — Senior Data Analyst</title>
   <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;var l=localStorage.getItem('lang');if(!l)l=(navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en';document.documentElement.lang=l;}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#work" data-i18n="skip">Skip to work</a>
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="Gonzalo Jiménez Sauri, home"><span class="brand-mark">G</span><span>GONZALO JIMÉNEZ SAURI<span class="brand-muted" data-i18n="brand_role">/DATA ANALYST</span></span></a>
-    <nav aria-label="Main navigation">
-      <a href="#work" data-i18n="nav_work">Selected work</a><a href="#approach" data-i18n="nav_approach">Approach</a><a href="#experience" data-i18n="nav_experience">Experience</a>
-      <div class="toggles"><button type="button" class="toggle lang-toggle" data-lang-toggle aria-label="Cambiar a español"><span data-lang="en">EN</span><span class="toggle-sep">/</span><span data-lang="es">ES</span></button><button type="button" class="toggle theme-toggle" data-theme-toggle aria-label="Switch to light mode"><span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span></button></div>
-      <a class="nav-contact" href="mailto:gonzajimenezsauri@gmail.com"><span data-i18n="nav_contact">Get in touch</span> <span class="arrow">↗</span></a>
-    </nav>
+    <div class="page-wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Gonzalo Jiménez Sauri, home"><span class="brand-name">Gonzalo Jiménez Sauri</span><span class="caret" aria-hidden="true"></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#work" data-i18n="nav_work">Work</a>
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#experience" data-i18n="nav_experience">Experience</a>
+        <a href="mailto:gonzajimenezsauri@gmail.com" data-i18n="nav_email">Email</a>
+        <span class="toggles">
+          <button type="button" class="toggle lang-toggle" data-lang-toggle aria-label="Cambiar a español"><span data-lang="en">EN</span><span data-lang="es">ES</span></button>
+          <button type="button" class="toggle theme-toggle" data-theme-toggle aria-label="Switch to light mode"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+        </span>
+      </nav>
+    </div>
   </header>
-  <main id="home">
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
     <section class="hero page-wrap">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="pulse"></span> <span data-i18n="hero_eyebrow">SENIOR DATA ANALYST · COMMERCIAL, SALES &amp; MARKETING</span></p>
-        <h1 data-i18n="hero_title">Turning complex data<br>into <span class="accent">clear decisions.</span></h1>
-        <p class="hero-lede" data-i18n="hero_lede">I'm Gonzalo, a data analyst with 8 years across banking, insurance, trading and logistics. I connect customer, commercial and operational data so teams can see what is happening, and decide what to do next.</p>
-        <div class="hero-actions"><a class="button primary" href="cv/Gonzalo-Jimenez-Sauri-CV-EN.pdf" data-cv download><span data-i18n="cta_cv">Download CV</span> <span>↓</span></a><a class="text-link" href="#work"><span data-i18n="cta_work">Explore selected work</span> <span>↓</span></a></div>
-        <div class="hero-meta"><span>SQL · PYTHON · POWER BI · BIGQUERY</span><span class="meta-sep">/</span><span data-i18n="hero_location">MADRID, SPAIN · EN / ES</span></div>
+      <div class="hero-side">
+        <p class="who"><b>Gonzalo Jiménez Sauri</b><br><span data-i18n="role">Senior Data Analyst</span></p>
+        <p class="where"><span data-i18n="city">Madrid</span> · <span data-clock>--:--</span><br><span class="dim" data-i18n="langs">Spanish &amp; English</span></p>
       </div>
-      <div class="hero-visual" aria-label="Illustrative analytics visualization">
-        <div class="visual-head"><span data-i18n="visual_head">PERFORMANCE SIGNALS</span><span class="live-label"><i></i> <span data-i18n="visual_live">ANALYTICS VIEW</span></span></div>
-        <div class="visual-chart"><div class="chart-y"><span>100</span><span>75</span><span>50</span><span>25</span></div><div class="chart-area"><div class="gridline g1"></div><div class="gridline g2"></div><div class="gridline g3"></div><div class="gridline g4"></div><svg viewBox="0 0 520 230" preserveAspectRatio="none" role="img" aria-label="Illustrative upward trend line"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b9f27c" stop-opacity=".22"/><stop offset="1" stop-color="#b9f27c" stop-opacity="0"/></linearGradient></defs><path class="area" d="M0 190 C45 180 56 152 98 164 S154 139 190 148 S244 108 280 128 S337 95 370 110 S417 65 450 78 S490 36 520 25 V230 H0Z"/><path class="line" d="M0 190 C45 180 56 152 98 164 S154 139 190 148 S244 108 280 128 S337 95 370 110 S417 65 450 78 S490 36 520 25"/><circle cx="450" cy="78" r="5"/><circle cx="520" cy="25" r="5"/></svg><div class="chart-x"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span></div></div></div>
-        <div class="visual-foot"><div><span class="metric-dot lime"></span> <span data-i18n="visual_a">Customer activity</span></div><div><span class="metric-dot violet"></span> <span data-i18n="visual_b">Commercial trend</span></div><span class="illustrative" data-i18n="illustrative">ILLUSTRATIVE</span></div>
-        <div class="floating-note"><span class="note-icon">↗</span><span><b data-i18n="note_title">From signal to action</b><small data-i18n="note_sub">Insight designed for decisions</small></span></div>
+      <div class="hero-main">
+        <h1 data-i18n="hero_title">I find the <span class="sel">number</span><br>that changes the decision.</h1>
+        <p class="lede" data-i18n="hero_lede">Eight years of analytics in banking, insurance and trading, mostly sitting with sales and marketing teams. At IG Group I owned the data and testing behind a rebate redesign that cut rebate costs 10% and grew client reach 25–30%, before it rolled out to every market.</p>
+        <div class="actions">
+          <a class="button" href="cv/Gonzalo-Jimenez-Sauri-CV-EN.pdf" data-cv download><span data-i18n="cta_cv">Download CV</span><span aria-hidden="true">↓</span></a>
+          <a class="link" href="#work"><span data-i18n="cta_work">See the case studies</span><span aria-hidden="true">→</span></a>
+        </div>
       </div>
-      <div class="hero-index"><span>01</span><span class="index-line"></span><span data-i18n="hero_index">INTRODUCTION</span></div>
     </section>
-    <section class="signal-strip"><div class="page-wrap strip-inner"><span class="strip-label" data-i18n="strip_label">FOCUS AREAS</span><span data-i18n="strip_1">Customer intelligence</span><b>✳</b><span data-i18n="strip_2">Commercial performance</span><b>✳</b><span data-i18n="strip_3">Decision-ready BI</span><b>✳</b><span data-i18n="strip_4">Analytics automation</span></div></section>
-    <section class="section page-wrap" id="work">
-      <div class="section-head"><div><p class="eyebrow" data-i18n="work_eyebrow">01 / SELECTED WORK</p><h2 data-i18n="work_title">Analysis built around<br><span class="muted">real business questions.</span></h2></div><p class="section-intro" data-i18n="work_intro">A growing collection of end-to-end case studies built on public or synthetic data. Each project pairs a clear business question with transparent methods, useful outputs and practical next steps.</p></div>
-      <article class="project-card featured"><div class="project-art customer-art"><div class="art-label">CUSTOMER INTELLIGENCE / 001</div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="orbit-core"><span>01</span><b data-i18n="art_core">Customer<br>signals</b></div><div class="art-chip chip-one" data-i18n="chip_1">VALUE</div><div class="art-chip chip-two" data-i18n="chip_2">RETENTION</div><div class="art-chip chip-three" data-i18n="chip_3">GROWTH</div><div class="art-caption" data-i18n="art_caption">PUBLIC / SYNTHETIC DATA</div></div><div class="project-info"><div class="project-kicker"><span data-i18n="flagship">FLAGSHIP PROJECT</span><span class="status-pill"><i></i> <span data-i18n="in_dev">IN DEVELOPMENT</span></span></div><h3 data-i18n="p1_title">Customer Intelligence<br>Platform</h3><p class="project-desc" data-i18n="p1_desc">A practical analytics workflow to understand customer value, identify retention signals and surface relevant growth opportunities, using clearly labelled synthetic data.</p><div class="tag-row"><span>PYTHON</span><span>SQL</span><span>POWER BI</span><span>CLTV</span><span data-i18n="tag_seg">SEGMENTATION</span></div><a class="project-link" href="projects/customer-intelligence.html"><span data-i18n="p1_link">Read the project brief</span> <span>↗</span></a></div></article>
-      <div class="project-grid"><article class="project-card small-card"><div class="small-art sales-art"><span class="art-label">COMMERCIAL ANALYTICS / 002</span><div class="bars"><i style="height:34%"></i><i style="height:55%"></i><i style="height:43%"></i><i style="height:72%"></i><i style="height:62%"></i><i style="height:92%"></i><i style="height:78%"></i></div><span class="small-art-caption" data-i18n="p2_caption">ILLUSTRATIVE · PUBLIC DATA</span></div><div class="small-info"><p class="eyebrow" data-i18n="planned">PLANNED PROJECT</p><h3 data-i18n="p2_title">Sales Performance<br>&amp; Revenue Analytics</h3><p data-i18n="p2_desc">Explore trends, mix and performance drivers in a transparent, reproducible analysis.</p><div class="tag-row"><span>SQL</span><span>PYTHON</span><span>TABLEAU / BI</span></div></div></article><article class="project-card small-card"><div class="small-art model-art"><span class="art-label">ANALYTICS ENGINEERING / 003</span><div class="model-nodes"><i>RAW</i><b>→</b><i>MODEL</i><b>→</b><i>INSIGHT</i></div><span class="small-art-caption" data-i18n="p3_caption">DATA QUALITY · MODELLING · METRICS</span></div><div class="small-info"><p class="eyebrow" data-i18n="planned">PLANNED PROJECT</p><h3 data-i18n="p3_title">Analytics-Ready<br>Data Model</h3><p data-i18n="p3_desc">Build a tidy SQL transformation layer with documented metrics and quality checks.</p><div class="tag-row"><span>SQL</span><span data-i18n="tag_model">DATA MODELLING</span><span>TESTS</span></div></div></article></div>
+
+    <!-- ============ CAREER CHART ============ -->
+    <section class="career page-wrap" aria-labelledby="career-h">
+      <div class="career-head">
+        <h2 id="career-h" class="label" data-i18n="career_h">Career, plotted</h2>
+        <p class="label dim" data-i18n="career_note">2019 → today</p>
+      </div>
+      <div class="career-scroll">
+        <div class="career-chart" role="img" aria-label="Timeline: BBVA Perú 2019–2023 in Lima; MBA 2021–2023; moved to Madrid 2023; MSc 2023–2024; Nationale-Nederlanden 2023–2026; IG Group 2026; Amazon since November 2026.">
+          <div class="cc-grid" aria-hidden="true"><span style="--x:0">2019</span><span style="--x:12.5">2020</span><span style="--x:25">2021</span><span style="--x:37.5">2022</span><span style="--x:50">2023</span><span style="--x:62.5">2024</span><span style="--x:75">2025</span><span style="--x:87.5">2026</span></div>
+
+          <div class="cc-lane cc-place" aria-hidden="true">
+            <span class="cc-lane-name" data-i18n="lane_place">based in</span>
+            <span class="place" style="--l:0;--w:54">Lima, Perú</span>
+            <span class="place madrid" style="--l:54;--w:46">Madrid</span>
+          </div>
+
+          <div class="cc-lane cc-work" aria-hidden="true">
+            <span class="cc-lane-name" data-i18n="lane_work">work</span>
+            <div class="seg c-bbva" data-job="job-bbva" style="--l:5.2;--w:45.8">
+              <span class="seg-name">BBVA Perú</span>
+              <span class="seg-note" data-i18n="tl_bbva">Propensity models for ~900K clients · sales beat target by 18%</span>
+            </div>
+            <div class="seg c-nn" data-job="job-nn" style="--l:58.3;--w:29.2">
+              <span class="seg-name">Nationale-Nederlanden</span>
+              <span class="seg-note" data-i18n="tl_nn">CLV targeting · 60+ hours a month of reporting automated</span>
+            </div>
+            <div class="seg c-ig key" data-job="job-ig" style="--l:87.5;--w:10.4">
+              <span class="seg-name">IG Group</span>
+              <span class="seg-note" data-i18n="tl_ig">Rebate redesign: −10% cost, +25–30% client reach</span>
+            </div>
+            <div class="seg c-now" style="--l:97.9;--w:2.1">
+              <span class="seg-name now" data-i18n="tl_now">now</span>
+            </div>
+          </div>
+
+          <div class="cc-lane cc-study" aria-hidden="true">
+            <span class="cc-lane-name" data-i18n="lane_study">study</span>
+            <div class="seg thin" style="--l:25;--w:25"><span class="seg-name">MBA</span></div>
+            <div class="seg thin" style="--l:59.4;--w:9.4"><span class="seg-name">MSc Big Data</span></div>
+          </div>
+        </div>
+      </div>
     </section>
-    <section class="approach-section" id="approach"><div class="page-wrap approach-layout"><div><p class="eyebrow" data-i18n="approach_eyebrow">02 / HOW I WORK</p><h2 data-i18n="approach_title">Good analysis<br>moves work <span class="accent">forward.</span></h2><p class="approach-copy" data-i18n="approach_copy">I start with the decision someone needs to make, then build a reliable path from source data to a clear recommendation. I automate the mechanical work so my time goes to judgment calls.</p><a class="text-link" href="#experience"><span data-i18n="approach_link">See the experience behind it</span> <span>↓</span></a></div><div class="steps"><div class="step"><span class="step-num">01</span><div><h3 data-i18n="s1_t">Frame the question</h3><p data-i18n="s1_d">Align on the business context, audience and decision the analysis should support.</p></div><span class="step-symbol">⌕</span></div><div class="step"><span class="step-num">02</span><div><h3 data-i18n="s2_t">Build confidence in data</h3><p data-i18n="s2_d">Use SQL and Python to shape, check and explore data with assumptions made explicit.</p></div><span class="step-symbol">⌘</span></div><div class="step"><span class="step-num">03</span><div><h3 data-i18n="s3_t">Make the answer usable</h3><p data-i18n="s3_d">Translate findings into focused dashboards, narrative and practical next steps.</p></div><span class="step-symbol">↗</span></div></div></div></section>
-    <section class="section page-wrap experience-section" id="experience"><div class="section-head"><div><p class="eyebrow" data-i18n="exp_eyebrow">03 / EXPERIENCE</p><h2 data-i18n="exp_title">Analytics with<br><span class="muted">commercial context.</span></h2></div><p class="section-intro" data-i18n="exp_intro">Eight years in banking, insurance, trading and logistics, most of it embedded in sales and marketing teams across Spain, Peru and 11+ European markets.</p></div><div class="experience-list">
-      <article><span class="exp-date" data-i18n="d_amazon">NOV 2026 – PRESENT</span><div><h3>Amazon</h3><p class="exp-role" data-i18n="r_amazon">Senior Data Analyst · Fleet Planning</p><p data-i18n="t_amazon">Validating 35+ demand signals that feed demand forecasting, with automated checks that flag anomalies and data errors before they reach forecasts weeks and months ahead.</p></div><div class="exp-tools" data-i18n="tools_amazon">SQL / PYTHON / DEMAND FORECASTING</div></article>
-      <article><span class="exp-date" data-i18n="d_ig">JAN 2026 – NOV 2026</span><div><h3>IG Group</h3><p class="exp-role" data-i18n="r_ig">Data Analyst · Sales Operations</p><p data-i18n="t_ig">Owned the data and testing behind a multi-country rebate redesign that cut rebate costs 10% and grew client reach 25–30% in test markets before a full rollout. Automated a weekly WBR scorecard used by about 30 managers, and supported 6 office heads across 11+ European markets.</p></div><div class="exp-tools">PYTHON / BIGQUERY / ORACLE / SALESFORCE</div></article>
-      <article><span class="exp-date" data-i18n="d_nn">SEP 2023 – JAN 2026</span><div><h3>Nationale-Nederlanden</h3><p class="exp-role" data-i18n="r_nn">Data Analyst · Marketing</p><p data-i18n="t_nn">Data translator between Marketing and Data Science: owned the CLV-based targeting strategy, deployed the CLV model into the next-product model, and automated Power BI reporting to save 60+ hours a month.</p></div><div class="exp-tools">SQL / PYTHON / CLV / POWER BI</div></article>
-      <article><span class="exp-date" data-i18n="d_bbva">JUN 2019 – FEB 2023</span><div><h3>BBVA Perú</h3><p class="exp-role" data-i18n="r_bbva">Sales Synergy Manager, CEO Office · Business Analyst</p><p data-i18n="t_bbva">Built propensity and business-potential models for 20,000+ corporate clients and ~900K payroll clients, helping sales teams beat yearly targets by 18%. Later designed retail–corporate working models in the CEO Office.</p></div><div class="exp-tools" data-i18n="tools_bbva">PROPENSITY MODELS / DASHBOARDS / BANKING</div></article>
-      <article><span class="exp-date" data-i18n="d_edu">EDUCATION</span><div><h3>EAE Business School · Pacífico Business School</h3><p class="exp-role" data-i18n="r_edu">MSc Big Data &amp; Analytics · MBA</p><p data-i18n="t_edu">MSc in Big Data &amp; Analytics (Madrid, 2023–2024), MBA (Lima, 2021–2023) and a BA in Business Administration from Universidad de Piura.</p></div><div class="exp-tools" data-i18n="tools_edu">SPANISH (NATIVE) / ENGLISH (FLUENT)</div></article>
-    </div></section>
-    <section class="contact-band" id="contact"><div class="page-wrap contact-inner"><div><p class="eyebrow" data-i18n="contact_eyebrow">LET'S CONNECT</p><h2 data-i18n="contact_title">Have a data question<br>worth solving?</h2><div class="contact-links"><a href="mailto:gonzajimenezsauri@gmail.com">gonzajimenezsauri@gmail.com</a><a href="https://www.linkedin.com/in/gonzalojimenezsauri" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/gonzalojimenezs" target="_blank" rel="noopener">GitHub ↗ <small data-i18n="gh_soon">projects coming soon</small></a></div></div><div class="contact-actions"><a class="button primary" href="mailto:gonzajimenezsauri@gmail.com"><span data-i18n="contact_cta">Start a conversation</span> <span>↗</span></a><a class="text-link" href="cv/Gonzalo-Jimenez-Sauri-CV-EN.pdf" data-cv download><span data-i18n="cta_cv">Download CV</span> <span>↓</span></a></div></div></section>
+
+    <!-- ============ WORK ============ -->
+    <section class="work page-wrap" id="work">
+      <div class="section-head">
+        <h2 data-i18n="work_h">Case studies</h2>
+        <p data-i18n="work_intro">Business questions I've worked on for real, rebuilt end to end on synthetic data: SQL model, quality checks, analysis, dashboard and a recommendation. No employer data, and every number is reproducible.</p>
+      </div>
+
+      <!-- 01 Trading -->
+      <article class="case">
+        <a class="case-link" href="projects/trading-client-growth.html" aria-labelledby="c2-title"></a>
+        <div class="window">
+          <div class="tabs" aria-hidden="true"><span class="tab on">call_targeting.py</span><span class="tab">dormancy_model.py</span><span class="tab">marts.sql</span></div>
+          <div class="window-body">
+            <svg class="mini" data-explore data-tpl-en="Model: call top {x} → {y} of revenue at risk" data-tpl2-en="Simple rule: same calls → {y}" data-tpl-es="Modelo: llamar al {x} → {y} del ingreso en riesgo" data-tpl2-es="Regla simple: mismas llamadas → {y}" viewBox="-40 -12 456 240" role="img" aria-label="Capture curve: calling the top 20% of clients ranked by the model reaches 48% of revenue at risk, against 18% for a simple rule and 20% at random">
+              <g class="grid"><line x1="0" y1="200" x2="400" y2="200"/><line x1="0" y1="100" x2="400" y2="100"/><line x1="0" y1="0" x2="400" y2="0"/></g>
+              <text class="ax" x="-8" y="203" text-anchor="end">0%</text><text class="ax" x="-8" y="103" text-anchor="end">50%</text><text class="ax" x="-8" y="3" text-anchor="end">100%</text>
+              <path class="ln other dash" d="M0.0 200.0 L400.0 0.0"/>
+              <path class="ln s2" d="M0.0 200.0 L20.0 192.9 L40.0 187.0 L60.0 177.1 L80.0 164.9 L100.0 157.3 L120.0 146.2 L140.0 124.6 L160.0 112.9 L180.0 99.3 L200.0 92.2 L220.0 74.2 L240.0 65.7 L260.0 51.4 L280.0 47.8 L300.0 42.4 L320.0 35.3 L340.0 27.2 L360.0 5.1 L380.0 0.0 L400.0 0.0"/>
+              <path class="ln s1" d="M0.0 200.0 L20.0 161.2 L40.0 126.9 L60.0 112.2 L80.0 103.0 L100.0 88.7 L120.0 75.8 L140.0 67.4 L160.0 57.4 L180.0 43.7 L200.0 38.1 L220.0 30.7 L240.0 20.5 L260.0 19.1 L280.0 16.2 L300.0 13.5 L320.0 8.9 L340.0 5.6 L360.0 2.7 L380.0 0.3 L400.0 0.0"/>
+              <line class="guide" x1="80" y1="200" x2="80" y2="103"/>
+              <circle class="pt s1" cx="80" cy="103" r="4.5"/>
+              <text class="ax" x="80" y="220" text-anchor="middle">20%</text><text class="ax" x="400" y="220" text-anchor="end" data-i18n="ax_calls">clients called →</text>
+              <text class="key s1" x="92" y="62" data-i18n="k_model">model</text><text class="key s2" x="240" y="112" data-i18n="k_rule">simple rule</text><text class="key other" x="300" y="78" data-i18n="k_random">random</text>
+            </svg>
+            <div class="stat"><b>48%</b><span data-i18n="c2_stat">of revenue at risk reached with 20% of the calls</span><b class="s2">43%</b><span data-i18n="c2_stat2">of 2023–24 marketing spend went to affiliates, who brought 20% of funded clients</span></div>
+          </div>
+        </div>
+        <div class="case-meta">
+          <span class="case-num">01</span>
+          <div class="case-text">
+            <p class="sector" data-i18n="sec_trading">Trading · online broker</p>
+            <h3 id="c2-title" data-i18n="c2_title">Client Growth &amp; Retention</h3>
+            <p class="tagline" data-i18n="c2_tag">An interactive client dashboard for an online broker, plus a model that tells the client team who to call first.</p>
+          </div>
+          <div class="case-side">
+            <p class="tags">SQL · DuckDB · Python · scikit-learn · Dashboard · <span data-i18n="t_ab">A/B test</span></p>
+            <span class="case-actions"><a class="case-data" href="projects/trading-client-growth/downloads/trading-client-growth-synthetic-data.zip" download><span data-i18n="dl_card">CSV data</span> ↓</a><span class="case-cta"><span data-i18n="read_case">Read the case study</span> <span aria-hidden="true">↗</span></span></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 Insurance -->
+      <article class="case">
+        <a class="case-link" href="projects/insurance-retention.html" aria-labelledby="c3-title"></a>
+        <div class="window">
+          <div class="tabs" aria-hidden="true"><span class="tab on">renewal_features.sql</span><span class="tab">dashboard_cubes.sql</span><span class="tab">pilot.py</span></div>
+          <div class="window-body">
+<pre class="code" aria-label="Excerpt of the SQL that builds one row per renewal decision"><span class="cm">-- One row per renewal decision. Every feature is</span>
+<span class="cm">-- known on the renewal date, nothing from after it.</span>
+<span class="kw">CREATE OR REPLACE TABLE</span> <span class="ty">fct_renewals</span> <span class="kw">AS</span>
+<span class="kw">SELECT</span> t.policy_id, p.product, p.channel,
+       t.renewal_quote <span class="op">/</span> t.annual_premium <span class="op">-</span> <span class="nu">1</span>
+         <span class="kw">AS</span> premium_change,
+       h.products_held,
+       <span class="fn">COALESCE</span>(ct.claims_n, <span class="nu">0</span>) <span class="kw">AS</span> claims_n,
+       pl.pilot_group, pl.reached,
+       <span class="kw">CASE WHEN</span> t.outcome <span class="op">=</span> <span class="st">'lapsed'</span>
+            <span class="kw">THEN</span> <span class="nu">1</span> <span class="kw">ELSE</span> <span class="nu">0</span> <span class="kw">END AS</span> lapsed
+<span class="kw">FROM</span> stg_terms t <span class="cm">…</span></pre>
+            <div class="stat"><b>36%</b><span data-i18n="c3_stat">lapse when the renewal price rises 12–20%, vs 13% at 3–7%</span><b class="s2">+27%</b><span data-i18n="c3_stat2">net value from half the retention calls</span></div>
+          </div>
+        </div>
+        <div class="case-meta">
+          <span class="case-num">02</span>
+          <div class="case-text">
+            <p class="sector" data-i18n="sec_ins">Insurance · renewals</p>
+            <h3 id="c3-title" data-i18n="c3_title">Policyholder Retention &amp; Distribution</h3>
+            <p class="tagline" data-i18n="c3_tag">Which policyholders are about to leave, and which ones a phone call can actually keep.</p>
+          </div>
+          <div class="case-side">
+            <p class="tags">SQL · DuckDB · Python · scikit-learn · Dashboard · <span data-i18n="t_ab">A/B test</span></p>
+            <span class="case-actions"><a class="case-data" href="projects/insurance-retention/downloads/insurance-retention-synthetic-data.zip" download><span data-i18n="dl_card">CSV data</span> ↓</a><span class="case-cta"><span data-i18n="read_case">Read the case study</span> <span aria-hidden="true">↗</span></span></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 Customer Intelligence -->
+      <article class="case">
+        <a class="case-link" href="projects/customer-intelligence.html" aria-labelledby="c1-title"></a>
+        <div class="window">
+          <div class="tabs" aria-hidden="true"><span class="tab on">value_concentration.py</span><span class="tab">segments.sql</span><span class="tab">retention.py</span></div>
+          <div class="window-body">
+            <svg class="mini" data-explore data-tpl-en="Top {x} of customers → {y} of margin" data-tpl-es="El {x} de clientes → {y} del margen" viewBox="-40 -12 456 240" role="img" aria-label="Lorenz curve: the top 20% of customers produce 66% of gross margin">
+              <g class="grid"><line x1="0" y1="200" x2="400" y2="200"/><line x1="0" y1="100" x2="400" y2="100"/><line x1="0" y1="0" x2="400" y2="0"/></g>
+              <text class="ax" x="-8" y="203" text-anchor="end">0%</text><text class="ax" x="-8" y="103" text-anchor="end">50%</text><text class="ax" x="-8" y="3" text-anchor="end">100%</text>
+              <path class="ln other dash" d="M0 200 L400 0"/>
+              <path class="area s1" d="M0.0 200.0 L4.0 177.8 L12.0 152.3 L20.0 134.2 L28.0 120.1 L36.0 108.5 L44.0 98.7 L52.0 90.2 L59.9 82.7 L67.9 76.1 L75.9 70.1 L83.9 64.7 L91.9 59.8 L99.9 55.2 L107.9 51.0 L115.9 47.1 L123.8 43.5 L131.8 40.2 L139.8 37.1 L147.8 34.2 L155.8 31.5 L163.8 29.0 L171.8 26.7 L179.8 24.5 L187.7 22.5 L195.7 20.6 L203.7 18.8 L211.7 17.2 L219.7 15.6 L227.7 14.1 L235.7 12.8 L243.7 11.5 L251.6 10.4 L259.6 9.3 L267.6 8.2 L275.6 7.3 L283.6 6.4 L291.6 5.6 L299.6 4.9 L307.5 4.2 L315.5 3.6 L323.5 3.0 L331.5 2.5 L339.5 2.0 L347.5 1.6 L355.5 1.2 L363.5 0.9 L371.4 0.6 L379.4 0.4 L387.4 0.2 L395.4 0.0 L400 0 L400 200 Z"/>
+              <path class="ln s1" d="M0.0 200.0 L4.0 177.8 L12.0 152.3 L20.0 134.2 L28.0 120.1 L36.0 108.5 L44.0 98.7 L52.0 90.2 L59.9 82.7 L67.9 76.1 L75.9 70.1 L83.9 64.7 L91.9 59.8 L99.9 55.2 L107.9 51.0 L115.9 47.1 L123.8 43.5 L131.8 40.2 L139.8 37.1 L147.8 34.2 L155.8 31.5 L163.8 29.0 L171.8 26.7 L179.8 24.5 L187.7 22.5 L195.7 20.6 L203.7 18.8 L211.7 17.2 L219.7 15.6 L227.7 14.1 L235.7 12.8 L243.7 11.5 L251.6 10.4 L259.6 9.3 L267.6 8.2 L275.6 7.3 L283.6 6.4 L291.6 5.6 L299.6 4.9 L307.5 4.2 L315.5 3.6 L323.5 3.0 L331.5 2.5 L339.5 2.0 L347.5 1.6 L355.5 1.2 L363.5 0.9 L371.4 0.6 L379.4 0.4 L387.4 0.2 L395.4 0.0 L400 0"/>
+              <line class="guide" x1="80" y1="200" x2="80" y2="67.3"/><line class="guide" x1="0" y1="67.3" x2="80" y2="67.3"/>
+              <circle class="pt s1" cx="80" cy="67.3" r="4.5"/>
+              <text class="ax" x="80" y="220" text-anchor="middle">20%</text><text class="ax" x="400" y="220" text-anchor="end" data-i18n="ax_customers">customers →</text>
+            </svg>
+            <div class="stat"><b>66%</b><span data-i18n="c1_stat">of gross margin comes from the top 20% of customers</span><b class="s2">2.2×</b><span data-i18n="c1_stat2">24-month margin of referral vs paid-social customers</span></div>
+          </div>
+        </div>
+        <div class="case-meta">
+          <span class="case-num">03</span>
+          <div class="case-text">
+            <p class="sector" data-i18n="sec_retail">Retail · e-commerce</p>
+            <h3 id="c1-title" data-i18n="c1_title">Customer Intelligence</h3>
+            <p class="tagline" data-i18n="c1_tag">Who's worth keeping, who's quietly leaving, and which channel brings the good ones.</p>
+          </div>
+          <div class="case-side">
+            <p class="tags">SQL · DuckDB · Python · <span data-i18n="t_seg">Segmentation</span> · CLTV</p>
+            <span class="case-actions"><a class="case-data" href="projects/customer-intelligence/downloads/customer-intelligence-synthetic-data.zip" download><span data-i18n="dl_card">CSV data</span> ↓</a><span class="case-cta"><span data-i18n="read_case">Read the case study</span> <span aria-hidden="true">↗</span></span></span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about page-wrap" id="about">
+      <div class="section-head">
+        <h2 data-i18n="about_h">How I work</h2>
+        <p data-i18n="about_p">I started in a bank's CEO office in Lima, then moved to Madrid and into insurance and trading. The constant: I sit close to the people who sell, and my job is to make their next decision easier and better informed.</p>
+      </div>
+      <ol class="rules">
+        <li><span class="rule-n">01</span><div><h3 data-i18n="r1_t">Start from the decision, not the dataset.</h3><p data-i18n="r1_d">Who will act on this, and what would make them act differently? That decides the metric, the cut and the chart.</p></div></li>
+        <li><span class="rule-n">02</span><div><h3 data-i18n="r2_t">Nothing is true until it reconciles.</h3><p data-i18n="r2_d">Row counts, totals and edge cases get checked before any insight leaves my laptop, and assumptions are written down where people can see them.</p></div></li>
+        <li><span class="rule-n">03</span><div><h3 data-i18n="r3_t">Automate the boring part.</h3><p data-i18n="r3_d">Weekly reports become pipelines, so the time goes to judgment calls and to the conversation with the team.</p></div></li>
+      </ol>
+      <p class="toolbox"><span class="label" data-i18n="toolbox">Everyday tools</span> SQL · Python · BigQuery · Power BI · DuckDB · scikit-learn · Oracle · Salesforce · GCP</p>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="experience page-wrap" id="experience">
+      <div class="section-head">
+        <h2 data-i18n="exp_h">Experience</h2>
+        <p data-i18n="exp_intro">Banking, insurance and trading, across Spain, Peru and 11+ European markets.</p>
+      </div>
+      <div class="jobs">
+        <article class="job key" id="job-ig">
+          <p class="job-date"><span>2026</span><span class="flag" data-i18n="ig_flag">Key role</span></p>
+          <div>
+            <h3>IG Group <span class="job-role" data-i18n="r_ig">Data Analyst, Sales Operations</span></h3>
+            <p data-i18n="t_ig">Data and insights partner for EU Sales, supporting 6 office heads and the Commercial Director across 11+ European markets.</p>
+            <ul data-i18n="ig_list"><li><b>Rebate redesign.</b> Built the Python dashboard and data structure for a multi-country test of a new rebate scheme. Rebate costs fell 10% and client reach grew 25–30% in the test markets, and the scheme was rolled out to all markets.</li><li><b>Weekly business review.</b> Automated a WBR scorecard in Python that pulls sales, activity, engagement, SLA, NPS and AI-chat KPIs from GCP, Oracle and Salesforce into one week-over-week view for about 30 managers.</li><li><b>Client-calling analytics.</b> Built BigQuery scoring models, pipelines and weekly reporting in Germany, Italy and Sweden. Contacted clients reached high-value status about 20% faster, and calling KPIs across 6 offices were rebalanced around outcomes, not call volume.</li><li><b>Spread pricing.</b> Owned the data for a pricing model that adjusted spreads to demand and volatility, measuring trading in and out of market hours against a control group.</li></ul>
+          </div>
+        </article>
+        <article class="job" id="job-nn">
+          <p class="job-date">2023 – 2026</p>
+          <div>
+            <h3>Nationale-Nederlanden <span class="job-role" data-i18n="r_nn">Data Analyst, Marketing</span></h3>
+            <p data-i18n="t_nn">Data translator between Marketing and Data Science: owned the CLV-based targeting strategy, deployed the CLV model into the next-product model, and automated Power BI reporting to save 60+ hours a month.</p>
+          </div>
+        </article>
+        <article class="job" id="job-bbva">
+          <p class="job-date">2019 – 2023</p>
+          <div>
+            <h3>BBVA Perú <span class="job-role" data-i18n="r_bbva">Sales Synergy Manager, CEO Office · Business Analyst</span></h3>
+            <p data-i18n="t_bbva">Built propensity and business-potential models for 20,000+ corporate clients and ~900K payroll clients, helping sales teams beat yearly targets by 18%. Later designed retail–corporate working models in the CEO Office.</p>
+          </div>
+        </article>
+        <article class="job quiet">
+          <p class="job-date" data-i18n="d_amazon">Since Nov 2026</p>
+          <div><h3>Amazon <span class="job-role" data-i18n="r_amazon">Senior Data Analyst, Fleet Planning</span></h3></div>
+        </article>
+        <article class="job quiet">
+          <p class="job-date" data-i18n="d_edu">Education</p>
+          <div>
+            <h3>MSc Big Data &amp; Analytics <span class="job-role">EAE Business School, Madrid</span></h3>
+            <p data-i18n="t_edu">MBA, Pacífico Business School (Lima) · BA Business Administration, Universidad de Piura.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact page-wrap" id="contact">
+      <p class="label" data-i18n="contact_label">Contact</p>
+      <h2 data-i18n="contact_h">Got a question your data should be answering?</h2>
+      <a class="big-mail" href="mailto:gonzajimenezsauri@gmail.com">gonzajimenezsauri@gmail.com</a>
+      <p class="contact-links">
+        <a href="https://www.linkedin.com/in/gonzalojimenezsauri" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/gonzalojimenezs" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="cv/Gonzalo-Jimenez-Sauri-CV-EN.pdf" data-cv download><span data-i18n="cta_cv">Download CV</span> ↓</a>
+      </p>
+    </section>
   </main>
-  <footer class="page-wrap footer"><a class="brand" href="#home"><span class="brand-mark">G</span><span>GONZALO JIMÉNEZ SAURI</span></a><span><span data-i18n="footer_built">BUILT WITH CURIOSITY</span> · © <span id="year"></span></span><a href="#home" data-i18n="back_top">BACK TO TOP ↑</a></footer>
+
+  <footer class="footer">
+    <div class="page-wrap footer-inner">
+      <span>© <span id="year"></span> Gonzalo Jiménez Sauri</span>
+      <span class="dim" data-i18n="colophon">Colours: Tokyo Night · Type: Geist · Data: synthetic</span>
+      <a href="#top" data-i18n="back_top">Back to top ↑</a>
+    </div>
+  </footer>
   <script src="script.js"></script>
+  <script src="effects.js" defer></script>
 </body>
 </html>

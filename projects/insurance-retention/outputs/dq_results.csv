@@ -1,0 +1,9 @@
+check_name,found_in_raw,remaining_in_model
+test_customer_policies,18,0
+customers_missing_region,600,0
+channel_label_variants,365,0
+terms_non_positive_premium,35,0
+duplicate_claim_rows,140,0
+claims_outside_policy_term,60,0
+terms_without_policy,0,0
+renewals_after_lapse,0,0

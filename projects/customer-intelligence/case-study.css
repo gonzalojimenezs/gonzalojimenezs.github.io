@@ -1,0 +1,59 @@
+/* Customer Intelligence case study: additions on top of tokens.css + styles.css + project.css.
+   Colours use the site's theme variables so everything follows light/dark mode. */
+.ci-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:40px}
+.ci-kpis div{background:var(--panel);padding:22px 20px 20px}
+.ci-kpis b{display:block;font:500 38px/1.05 var(--display);letter-spacing:-.04em;color:var(--c1);margin-bottom:8px}
+.ci-kpis span{font-size:14px;line-height:1.5;color:var(--muted)}
+.ci-jump{display:flex;flex-direction:column;gap:9px;margin:0 0 26px;padding-top:16px;border-top:1px solid var(--line)}
+.ci-jump a{font:400 13px var(--mono);color:var(--muted)}.ci-jump a:hover{color:var(--c1)}
+.ci-content{min-width:0}
+.ci-content h3{font:500 20px/1.35 var(--display);letter-spacing:-.02em;margin:34px 0 10px;color:var(--text)}
+.ci-content section{scroll-margin-top:96px}
+.ci-schema{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.ci-schema div{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius-sm);padding:14px 16px}
+.ci-schema b{display:block;font:500 13px var(--mono);color:var(--c1);margin-bottom:5px}
+.ci-schema span{font-size:13.5px;line-height:1.6;color:var(--muted)}
+.ci-content .workflow div{background:var(--panel);border-color:var(--line)}
+.ci-table-wrap{overflow-x:auto;margin:18px 0}
+.ci-table{border-collapse:collapse;width:100%;font-size:14px}
+.ci-table th{font:400 11.5px var(--mono);color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:bottom}
+.ci-table td{padding:8px 10px;border-bottom:1px solid var(--line);color:var(--soft)}
+.ci-table .num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ci-fig{margin:24px 0 28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:22px 22px 16px}
+.ci-fig figcaption{display:flex;gap:12px;align-items:baseline;margin-bottom:12px}
+.ci-fig figcaption strong{font-size:15.5px;font-weight:500;color:var(--text)}
+.ci-fignum{font:500 12px var(--mono);color:var(--c1);white-space:nowrap}
+.ci-content .ci-cap{font-size:13.5px!important;line-height:1.6!important;color:var(--muted)!important;margin:10px 0 4px!important}
+.ci-data{font:400 12px var(--mono);color:var(--muted)}.ci-data:hover{color:var(--c1)}
+.ci-tag{display:inline-block;font:500 10px var(--mono);border-radius:999px;border:1px solid var(--c2);color:var(--c2);padding:1px 5px;vertical-align:2px}
+.ci-recs{padding-left:20px}.ci-recs li{margin-bottom:6px}
+.ci-code{background:var(--bg-deep);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px 18px;overflow-x:auto;font:13px/1.8 var(--mono);color:var(--soft)}
+.ci-files{list-style:none;padding:0!important}
+.ci-files li{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--line);padding:7px 0!important}
+.ci-files a{color:var(--accent);font:13px var(--mono);min-width:260px}.ci-files a:hover{text-decoration:underline}
+.ci-files span{font-size:14px;color:var(--muted)}
+/* charts */
+.ci-chart{display:block;width:100%;height:auto;overflow:visible}
+.ci-chart text{fill:var(--chart-axis);font:10.5px var(--mono)}
+.ci-chart text.lbl{fill:var(--chart-label);font:12.5px var(--sans)}
+.ci-chart text.strong{fill:var(--text);font-weight:500}
+.ci-chart text.side{font-size:9.5px}
+.ci-chart .grid{stroke:var(--chart-grid);stroke-width:1}
+.ci-chart .ref{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4;opacity:.7}
+.ci-chart .guide{stroke:var(--text);stroke-width:1;stroke-dasharray:3 3;opacity:.8}
+.ci-chart .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ci-chart .line.accent{stroke:var(--c1)}.ci-chart .line.violet{stroke:var(--c2)}.ci-chart .line.muted{stroke:var(--c-other);opacity:.8}
+.ci-chart .bar.accent,.ci-chart .sw.accent,.ci-chart .dot.accent{fill:var(--c1)}
+.ci-chart .bar.violet{fill:var(--c2)}
+.ci-chart .bar.muted,.ci-chart .sw.muted{fill:var(--c-other);opacity:.75}
+.ci-chart .dot{stroke:var(--panel);stroke-width:2}
+.ci-chart .bar:hover{opacity:.8}
+.ci-chart .whisker{stroke:var(--text);stroke-width:1.2;opacity:.7}
+.ci-chart .hit{fill:transparent}
+.ci-chart .hit:hover{fill:var(--text);fill-opacity:.25}
+.ci-chart .cell{fill:var(--c1)}.ci-chart .cell-empty{fill:var(--line);opacity:.5}
+.ci-chart text.cellv{fill:var(--soft);font-size:10.5px}
+.ci-chart text.cellv.on,.ci-chart text.inbar{fill:var(--accent-ink)}
+.ci-chart text.inbar.m{fill:var(--text)}
+@media(max-width:900px){.ci-kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.ci-schema{grid-template-columns:1fr}.ci-fig{padding:12px}.ci-files li{flex-direction:column;gap:2px}.ci-kpis b{font-size:24px}}

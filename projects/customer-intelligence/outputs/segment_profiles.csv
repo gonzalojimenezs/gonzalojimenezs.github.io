@@ -1,0 +1,6 @@
+cluster,customers,frequency,margin,recency,discount,return_rate,categories,total_margin,share_customers,share_margin,segment
+2,2821,7.067,412.763,85.0,0.08,0.033,4.141,1164404.396,0.247,0.697,Core repeat buyers
+4,681,1.949,80.669,287.0,0.129,0.394,2.138,54935.574,0.06,0.033,High returners
+1,842,3.442,69.646,263.0,0.292,0.052,3.038,58641.795,0.074,0.035,Deal seekers
+0,3946,1.48,59.636,229.0,0.091,0.0,1.655,235325.045,0.346,0.141,Recent low-frequency buyers
+3,3128,1.3,50.351,755.0,0.098,0.001,1.504,157497.456,0.274,0.094,Lapsed one-time buyers

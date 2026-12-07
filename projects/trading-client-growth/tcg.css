@@ -1,0 +1,73 @@
+/* Client Growth & Retention case study: dashboard + chart styles on top of styles.css, project.css
+   and customer-intelligence/case-study.css. Colours come from ../tokens.css (Tokyo Night / Tokyo Night Day).
+   Series A/B/C = --c1 blue, --c2 orange, --c3 teal (colour-blind-safe order in tokens.css). */
+:root{--sA:var(--c1);--sB:var(--c2);--sC:var(--c3);--good:var(--pos);--bad:var(--neg)}
+.ci-chart .s1{fill:var(--sA)}.ci-chart .s2{fill:var(--sB)}.ci-chart .s3{fill:var(--sC)}
+.ci-chart .l1{stroke:var(--sA)}.ci-chart .l2{stroke:var(--sB)}.ci-chart .l3{stroke:var(--sC)}
+.ci-chart .lm{stroke:var(--muted);opacity:.55}
+.ci-chart .sw1{fill:var(--sA)}.ci-chart .sw2{fill:var(--sB)}.ci-chart .sw3{fill:var(--sC)}.ci-chart .swm{fill:var(--muted);opacity:.55}
+.ci-chart .mbar{fill:var(--muted);opacity:.45}
+.ci-chart .dot{stroke:var(--panel);stroke-width:2}
+.ci-chart .conn{stroke:var(--muted);stroke-width:2;opacity:.5}
+.ci-chart .zero{stroke:var(--muted);stroke-width:1}
+.ci-chart .ci-whisk{stroke:var(--sA);stroke-width:2;stroke-linecap:round}
+
+/* ---------- dashboard ---------- */
+.tcg-dash{border:1px solid var(--line);background:var(--panel);padding:18px;margin:20px 0 10px;position:relative}
+.tcg-dash-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tcg-dash-head strong{font:600 15px var(--display);color:var(--text);letter-spacing:-.02em}
+.tcg-dash-head span{font:9px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.tcg-filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 0 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:14px}
+.tcg-fgroup{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tcg-fgroup>label,.tcg-flabel{font:9px var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-right:2px}
+.tcg-btn{background:none;border:1px solid var(--line);color:var(--soft);font:500 10.5px var(--mono);padding:5px 9px;cursor:pointer;line-height:1.2}
+.tcg-btn:hover{border-color:var(--sA);color:var(--text)}
+.tcg-btn[aria-pressed="true"]{background:var(--sA);border-color:var(--sA);color:var(--accent-ink)}
+.tcg-select{background:var(--bg);color:var(--text);border:1px solid var(--line);font:500 10.5px var(--mono);padding:5px 8px}
+.tcg-btn:focus-visible,.tcg-select:focus-visible{outline:2px solid var(--sA);outline-offset:2px}
+.tcg-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:14px}
+.tcg-kpis>div{background:var(--bg);padding:12px 13px 11px;min-width:0}
+.tcg-kpis .k-l{display:block;font:9px var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.tcg-kpis .k-v{display:block;font:600 22px/1.1 var(--display);letter-spacing:-.03em;color:var(--text)}
+.tcg-kpis .k-d{display:block;font:10px var(--mono);color:var(--muted);margin-top:5px;min-height:13px}
+.tcg-kpis .k-d.up{color:var(--good)}.tcg-kpis .k-d.down{color:var(--bad)}
+.tcg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tcg-card{border:1px solid var(--line);background:var(--bg);padding:12px 12px 8px;min-width:0}
+.tcg-card.wide{grid-column:1/-1}
+.tcg-card h4{margin:0 0 2px;font:600 12px var(--sans);color:var(--text)}
+.tcg-card .sub{display:block;font:9px var(--mono);color:var(--muted);letter-spacing:.04em;margin-bottom:8px}
+.tcg-card svg{display:block;width:100%;height:auto;overflow:visible}
+.tcg-card svg text{fill:var(--muted);font:9.5px var(--mono)}
+.tcg-card svg text.v{fill:var(--soft)}
+.tcg-card svg text.lab{fill:var(--soft);font:10.5px var(--sans)}
+.tcg-card svg .grid{stroke:var(--line)}
+.tcg-card svg .b1{fill:var(--sA)}.tcg-card svg .b2{fill:var(--sB)}.tcg-card svg .bm{fill:var(--muted);opacity:.35}
+.tcg-card svg .ln{fill:none;stroke:var(--sA);stroke-width:2;stroke-linejoin:round}
+.tcg-card svg .area{fill:var(--sA);opacity:.1}
+.tcg-card svg .hit{fill:transparent}.tcg-card svg .hit:hover{fill:var(--text);fill-opacity:.06}
+.tcg-card svg .cross{stroke:var(--muted);stroke-dasharray:3 3}
+.tcg-card svg .q1{fill:var(--seq-1)}.tcg-card svg .q2{fill:var(--seq-2)}.tcg-card svg .q3{fill:var(--seq-3)}.tcg-card svg .q4{fill:var(--seq-4)}.tcg-card svg .q5{fill:var(--seq-5)}
+.tcg-card svg .hna{fill:var(--line);opacity:.35}
+.tcg-card svg text.hv{font-size:8.5px;fill:var(--text)}
+.tcg-card svg text.hv.on{fill:var(--accent-ink)}
+.tcg-table{border-collapse:collapse;width:100%;font-size:11px}
+.tcg-table th{font:400 8.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:right;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:bottom}
+.tcg-table th:first-child,.tcg-table td:first-child{text-align:left}
+.tcg-table td{padding:6px 7px;border-bottom:1px solid var(--line);color:var(--soft);text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tcg-table td:first-child{font-family:var(--sans)}
+.tcg-table .bar{display:inline-block;height:6px;background:var(--sA);vertical-align:1px;margin-right:6px;border-radius:0 2px 2px 0}
+.tcg-tip{position:absolute;pointer-events:none;z-index:5;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 20px #0005;padding:7px 9px;font:10.5px/1.5 var(--mono);color:var(--text);white-space:nowrap;opacity:0;transition:opacity .08s}
+.tcg-tip b{font-weight:500;color:var(--muted);display:block;font-size:9px;letter-spacing:.05em}
+.tcg-dash .tcg-note{font:10px/1.6 var(--mono)!important;color:var(--muted)!important;margin:10px 0 0!important}
+/* ---------- executive briefing "slides" ---------- */
+.tcg-slides{display:grid;gap:14px;margin:18px 0}
+.tcg-slide{border:1px solid var(--line);background:var(--panel);padding:20px 20px 14px;position:relative}
+.tcg-slide .snum{font:9px var(--mono);letter-spacing:.12em;color:var(--sA)}
+.tcg-slide h3{margin:8px 0 8px!important;font:600 19px/1.3 var(--display)!important;letter-spacing:-.025em}
+.tcg-slide .so{border-left:2px solid var(--sA);padding-left:12px;margin-top:10px}
+.tcg-slide .so p{margin:0!important}
+.tcg-big{display:flex;gap:26px;flex-wrap:wrap;margin:6px 0 10px}
+.tcg-big div b{display:block;font:600 26px/1.1 var(--display);letter-spacing:-.03em;color:var(--text)}
+.tcg-big div span{font:9.5px var(--mono);color:var(--muted)}
+@media(max-width:900px){.tcg-kpis{grid-template-columns:1fr 1fr}.tcg-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.tcg-dash{padding:10px}.tcg-kpis .k-v{font-size:18px}}

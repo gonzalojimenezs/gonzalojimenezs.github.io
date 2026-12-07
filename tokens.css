@@ -1,0 +1,147 @@
+/* =====================================================================
+   Design tokens — Tokyo Night (dark) / Tokyo Night Day (light)
+   Shared by the home page, every case study, dashboards and charts.
+   Load this FIRST:  <link rel="stylesheet" href="/tokens.css"> (or ../tokens.css)
+   Theme switch: <html data-theme="dark|light"> (set by the inline script + script.js)
+
+   Use the SEMANTIC tokens (--bg, --text, --accent, --c1 … ) in components.
+   The raw palette (--tn-*) is here for reference / rare one-offs.
+   ===================================================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* --- raw palette: Tokyo Night (night) --- */
+  --tn-bg:        #1a1b26;
+  --tn-bg-dark:   #16161e;
+  --tn-bg-hi:     #292e42;
+  --tn-gutter:    #3b4261;
+  --tn-dark3:     #545c7e;
+  --tn-comment:   #565f89;
+  --tn-dark5:     #737aa2;
+  --tn-fg-dark:   #a9b1d6;
+  --tn-fg:        #c0caf5;
+  --tn-blue:      #7aa2f7;
+  --tn-cyan:      #7dcfff;
+  --tn-blue1:     #2ac3de;
+  --tn-magenta:   #bb9af7;
+  --tn-purple:    #9d7cd8;
+  --tn-orange:    #ff9e64;
+  --tn-yellow:    #e0af68;
+  --tn-green:     #9ece6a;
+  --tn-teal:      #73daca;
+  --tn-red:       #f7768e;
+
+  /* --- surfaces & text --- */
+  --bg:        var(--tn-bg);        /* page */
+  --bg-deep:   var(--tn-bg-dark);   /* footer, code blocks, sunken areas */
+  --panel:     #1f2335;             /* cards, figures, dashboard tiles */
+  --panel-2:   var(--tn-bg-hi);     /* hover / selected / table header */
+  --line:      #2a2f45;             /* hairlines, gridlines, borders */
+  --line-strong: var(--tn-gutter);
+  --text:      var(--tn-fg);        /* headings, primary text */
+  --soft:      var(--tn-fg-dark);   /* body copy */
+  --muted:     var(--tn-dark5);     /* labels, captions, axes */
+  --faint:     var(--tn-comment);   /* disabled, decorative */
+
+  /* --- accents --- */
+  --accent:     var(--tn-blue);     /* links, primary series, focus */
+  --accent-2:   var(--tn-magenta);  /* secondary emphasis */
+  --accent-ink: var(--tn-bg-dark);  /* text placed ON an accent fill */
+  --highlight:  var(--tn-orange);   /* "look here" call-outs, key role */
+  --pos:        var(--tn-green);    /* good / up */
+  --neg:        var(--tn-red);      /* bad / down */
+  --warn:       var(--tn-yellow);
+
+  /* --- charts: categorical order (use in this order).
+     c1/c2 (blue/orange) are colour-blind safe; never put blue next to magenta (c4). --- */
+  --c1: var(--tn-blue);
+  --c2: var(--tn-orange);
+  --c3: var(--tn-teal);
+  --c4: var(--tn-magenta);
+  --c5: var(--tn-yellow);
+  --c6: var(--tn-red);
+  --c-other: var(--tn-dark3);       /* "rest of", baseline, comparison */
+  /* sequential ramp (low → high), for heatmaps */
+  --seq-1: #24283b; --seq-2: #2f3b63; --seq-3: #3d5391; --seq-4: #5577c4; --seq-5: var(--tn-blue);
+  --chart-grid:  var(--line);
+  --chart-axis:  var(--muted);
+  --chart-label: var(--soft);
+
+  --shadow: 0 30px 60px -30px rgba(0,0,0,.6);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* --- raw palette: Tokyo Night Day (text from Tokyo Night Light) --- */
+  --tn-bg:        #e1e2e7;
+  --tn-bg-dark:   #d0d5e3;
+  --tn-bg-hi:     #c4c8da;
+  --tn-gutter:    #a8aecb;
+  --tn-dark3:     #8990b3;
+  --tn-comment:   #848cb5;
+  --tn-dark5:     #68709a;
+  --tn-fg-dark:   #4c5479;
+  --tn-fg:        #343b58;
+  --tn-blue:      #2e7de9;
+  --tn-cyan:      #007197;
+  --tn-blue1:     #188092;
+  --tn-magenta:   #9854f1;
+  --tn-purple:    #7847bd;
+  --tn-orange:    #b15c00;
+  --tn-yellow:    #8c6c3e;
+  --tn-green:     #587539;
+  --tn-teal:      #118c74;
+  --tn-red:       #f52a65;
+
+  --bg:        #e9e9ee;
+  --bg-deep:   var(--tn-bg);
+  --panel:     #f4f4f7;
+  --panel-2:   #dcdee7;
+  --line:      #cfd2de;
+  --line-strong: var(--tn-gutter);
+  --text:      var(--tn-fg);
+  --soft:      var(--tn-fg-dark);
+  --muted:     var(--tn-dark5);
+  --faint:     var(--tn-comment);
+
+  --accent:     var(--tn-blue);
+  --accent-2:   var(--tn-magenta);
+  --accent-ink: #ffffff;
+  --highlight:  var(--tn-orange);
+  --pos:        var(--tn-green);
+  --neg:        var(--tn-red);
+  --warn:       var(--tn-yellow);
+
+  --c1: var(--tn-blue);
+  --c2: var(--tn-orange);
+  --c3: var(--tn-teal);
+  --c4: var(--tn-magenta);
+  --c5: var(--tn-yellow);
+  --c6: var(--tn-red);
+  --c-other: #a1a6c5;
+  --seq-1: #e4e6ee; --seq-2: #c3d3f0; --seq-3: #90b2ec; --seq-4: #5b93ea; --seq-5: var(--tn-blue);
+
+  --shadow: 0 30px 60px -34px rgba(52,59,88,.35);
+}
+
+:root {
+  /* --- type --- */
+  --sans:    'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono:    'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --wrap: 1120px;
+
+  /* --- legacy aliases (older pages used these names) --- */
+  --lime:   var(--accent);
+  --violet: var(--accent-2);
+  --panel2: var(--panel-2);
+}
+
+/* Google Fonts link to pair with these tokens:
+   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"> */

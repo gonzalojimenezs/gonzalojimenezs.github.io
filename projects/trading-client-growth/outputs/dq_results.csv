@@ -1,0 +1,11 @@
+check_name,found_in_raw,remaining_in_model
+duplicate_activity_rows,350,0
+test_account_activity,405,0
+non_positive_trade_counts,40,0
+revenue_keyed_in_cents,16,0
+activity_before_first_trade,18,0
+negative_withdrawal_amounts,30,0
+duplicate_spend_rows,8,0
+clients_missing_country,60,0
+activity_without_client,0,0
+trades_without_funding,0,0

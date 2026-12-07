@@ -1,0 +1,10 @@
+check_name,found_in_raw,remaining_in_model,handling
+raw_duplicate_order_rows,150,0,Removed with SELECT DISTINCT
+test_account_orders,60,0,Excluded
+customers_missing_country,180,0,"Labelled Unknown, kept"
+lines_non_positive_quantity,133,0,Excluded
+lines_price_keyed_in_cents,12,0,"Divided by 100, flagged"
+orders_before_signup,141,0,"Set to signup date, flagged"
+orders_left_without_valid_lines,35,0,Excluded from fct_orders
+orphan_order_customers,0,0,Checked
+orders_outside_period,0,0,Checked
