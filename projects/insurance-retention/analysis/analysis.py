@@ -1,4 +1,4 @@
-"""Policyholder retention analysis: book KPIs, lapse drivers, lapse-risk model, retention-call pilot.
+"""Client retention analysis: book KPIs, lapse drivers, lapse-risk model, retention-call pilot.
 Reads the DuckDB model built by run_pipeline.py, writes outputs/*.csv, outputs/results.json and
 outputs/dashboard_data.json (the aggregates the interactive dashboard filters in the browser).
     python analysis/analysis.py"""

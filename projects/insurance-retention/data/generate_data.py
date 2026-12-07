@@ -1,5 +1,5 @@
 """
-Synthetic data generator for the Policyholder Retention case study.
+Synthetic data generator for the Client Retention case study.
 
 Creates a fictional Spanish multi-line insurer (motor, home and term life) that sells
 through tied agents, brokers, bancassurance and a direct online channel.

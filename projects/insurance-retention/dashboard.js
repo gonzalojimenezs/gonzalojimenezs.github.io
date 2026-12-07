@@ -26,7 +26,7 @@
       t_title: 'Region scorecard', t_n: 'Click a row to filter',
       t_region: 'Region', t_inforce: 'In force', t_gwp: 'Written premium', t_ret: 'Retention', t_dret: 'Δ vs prior yr', t_lr: 'Loss ratio',
       ren: 'renewals', lapsed: 'lapsed', tip_ret: 'retained', ren_n: ['1st', '2nd', '3rd', '4th+'], ren_lbl: 'renewal',
-      empty: 'No renewals for this selection', filtered: 'Filtered view', live: 'filters apply to every panel'
+      empty: 'Nothing here. Try loosening a filter or two', filtered: 'Filtered view', live: 'filters apply to every panel'
     },
     es: {
       all: 'Todos', year: 'Año', product: 'Producto', channel: 'Canal', region: 'Región', reset: 'Quitar filtros',
@@ -44,7 +44,7 @@
       t_title: 'Resumen por región', t_n: 'Pulsa una fila para filtrar',
       t_region: 'Región', t_inforce: 'En vigor', t_gwp: 'Prima emitida', t_ret: 'Retención', t_dret: 'Δ vs año ant.', t_lr: 'Siniestr.',
       ren: 'renovaciones', lapsed: 'bajas', tip_ret: 'retenidas', ren_n: ['1ª', '2ª', '3ª', '4ª+'], ren_lbl: 'renovación',
-      empty: 'No hay renovaciones para esta selección', filtered: 'Vista filtrada', live: 'los filtros se aplican a todos los paneles'
+      empty: 'Aquí no hay nada. Prueba a quitar algún filtro', filtered: 'Vista filtrada', live: 'los filtros se aplican a todos los paneles'
     }
   };
   var CHG = [['a_lt3', '<3%'], ['b_3_7', '3–7%'], ['c_7_12', '7–12%'], ['d_12_20', '12–20%'], ['e_20p', '20%+']];

@@ -1,4 +1,4 @@
-# Policyholder Retention & Distribution: case study code
+# Client Retention & Distribution: case study code
 
 Insurance sales & retention analytics on **synthetic data**: generator → DuckDB SQL model with quality checks →
 Python analysis (lapse drivers, lapse-risk model, randomised retention-call pilot) → bilingual case-study page with an

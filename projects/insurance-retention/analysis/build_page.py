@@ -43,10 +43,10 @@ hold_ratio = hold["single"] / hold["multi"]
 
 # ------------------------------------------------------------------ hero
 kpis = [
-    ("ir_k1", n_en(R["renewals_total"]), n_es(R["renewals_total"]), "renewal decisions analysed, 2022–2025", "decisiones de renovación analizadas, 2022–2025"),
+    ("ir_k1", n_en(R["renewals_total"]), n_es(R["renewals_total"]), "renewal decisions crunched, 2022–2025", "decisiones de renovación analizadas, 2022–2025"),
     ("ir_k2", p_en(chg["12–20%"]), p_es(chg["12–20%"]), f"lapse when the renewal price rises 12–20% (vs {p_en(chg['3–7%'])} at 3–7%)",
      f"de bajas cuando el precio sube un 12–20% (frente al {p_es(chg['3–7%'])} con 3–7%)"),
-    ("ir_k3", f"−{pi['saved_pts']*100:.1f} pts", f"−{pi['saved_pts']*100:.1f} pts".replace(".", ","), "lapse rate with a retention call (randomised pilot)", "de tasa de baja con una llamada de retención (piloto aleatorio)"),
+    ("ir_k3", f"−{pi['saved_pts']*100:.1f} pts", f"−{pi['saved_pts']*100:.1f} pts".replace(".", ","), "lapse rate when someone picks up the phone (randomised pilot)", "de tasa de baja cuando alguien coge el teléfono (piloto aleatorio)"),
     ("ir_k4", f"+{value_gain*100:.0f}%", f"+{value_gain*100:.0f}%", f"net value from calling only the riskier half ({call_share:.0%} of the calls)",
      f"de valor neto llamando solo a la mitad de más riesgo ({p_es(call_share)} de las llamadas)"),
 ]
@@ -57,7 +57,7 @@ for k, ve, vs, le, ls in kpis: ES[k + "_v"] = vs
 # ------------------------------------------------------------------ slides
 slides = [
     ("01 · SITUATION", "01 · SITUACIÓN", "", eur_en(prem_lapsed), eur_es(prem_lapsed),
-     "of renewal premium walked out in 2025", "de prima de renovación se perdió en 2025",
+     "of renewal premium walked out the door in 2025", "de prima de renovación se fue por la puerta en 2025",
      f"That is {p_en(prem_share_lapsed)} of all premium up for renewal. Lapse peaked in 2023 ({p_en(b23['lapse'])}) when motor prices rose about 11%.",
      f"Es el {p_es(prem_share_lapsed)} de toda la prima que vencía. Las bajas tocaron techo en 2023 ({p_es(b23['lapse'])}), con subidas de auto de un 11%."),
     ("02 · WHY THEY LEAVE", "02 · POR QUÉ SE VAN", "alt", f"{chg_ratio:.1f}×".replace(".", "."), f"{chg_ratio:.1f}×".replace(".", ","),
@@ -65,12 +65,12 @@ slides = [
      f"Price is the biggest lever, then a poor claim experience (odds ×{od['Poor claim experience']:.1f}) and the first renewal.",
      f"El precio es la palanca principal, seguido de una mala experiencia con un siniestro (probabilidad ×{od['Poor claim experience']:.1f}".replace(".", ",") + ") y la primera renovación."),
     ("03 · WHERE IT HAPPENS", "03 · DÓNDE OCURRE", "", f"{hold_ratio:.0f}×", f"{hold_ratio:.0f}×",
-     "lower lapse for customers holding 2+ products", "menos bajas en clientes con 2+ productos",
+     "lower lapse for clients holding 2+ products", "menos bajas en clientes con 2+ productos",
      f"Direct online loses {p_en(ch['direct_online'])} at renewal vs {p_en(ch['tied_agent'])} via agents, and agents cross-sell far more ({p_en(ms['tied_agent'])} multi-product vs {p_en(ms['direct_online'])}).",
      f"El canal directo online pierde el {p_es(ch['direct_online'])} al renovar frente al {p_es(ch['tied_agent'])} con agentes, que además venden mucho más cruzado ({p_es(ms['tied_agent'])} multiproducto frente al {p_es(ms['direct_online'])})."),
     ("04 · WHAT TO DO", "04 · QUÉ HACER", "alt", f"½", "½",
-     "the calls, for more value: call the riskier half", "de las llamadas, con más valor: llamar a la mitad de más riesgo",
-     f"The pilot cut lapse by {pi['saved_pts']*100:.1f} pts overall, but almost all the effect sits in the two higher-risk quarters. Targeting them keeps €{plan['value_target']/1e3:.0f}k of net value a year vs €{plan['value_all']/1e3:.0f}k from calling everyone.",
+     "the calls, more value: just ring the riskier half", "de las llamadas, más valor: basta con llamar a la mitad de más riesgo",
+     f"The pilot cut lapse by {pi['saved_pts']*100:.1f} pts overall, but nearly all of that comes from the two higher-risk quarters. Targeting them keeps €{plan['value_target']/1e3:.0f}k of net value a year vs €{plan['value_all']/1e3:.0f}k from calling everyone.",
      f"El piloto redujo las bajas {n_es(pi['saved_pts']*100, 1)} pts en total, pero casi todo el efecto está en los dos cuartiles de más riesgo. Centrarse en ellos genera {n_es(plan['value_target']/1e3)} mil € de valor neto al año frente a {n_es(plan['value_all']/1e3)} mil € llamando a todos."),
 ]
 deck = '<div class="ir-deck" tabindex="0" aria-label="Executive summary slides">'
@@ -111,8 +111,8 @@ f4 = fig(4, "Net value per call", "Valor neto por llamada", C.value_chart(bands,
 
 dq = pd.read_csv("outputs/dq_results.csv"); rec = pd.read_csv("outputs/dq_reconciliation.csv")
 dq_names = {
- "test_customer_policies": ("Policies of internal test customers", "Pólizas de clientes de prueba internos", "Excluded", "Excluidas"),
- "customers_missing_region": ("Customers with no region", "Clientes sin región", "Kept as “Unknown”", "Se mantienen como «Desconocida»"),
+ "test_customer_policies": ("Policies of internal test clients", "Pólizas de clientes de prueba internos", "Excluded", "Excluidas"),
+ "customers_missing_region": ("Clients with no region", "Clientes sin región", "Kept as “Unknown”", "Se mantienen como «Desconocida»"),
  "channel_label_variants": ("Channel typed differently (“TIED AGENT”)", "Canal escrito de otra forma («TIED AGENT»)", "Normalised", "Normalizado"),
  "terms_non_positive_premium": ("Policy terms with zero or negative premium", "Anualidades con prima cero o negativa", "Premium set to blank; renewal kept", "Prima en blanco; se mantiene la renovación"),
  "duplicate_claim_rows": ("Claim rows exported twice", "Siniestros exportados dos veces", "Removed", "Eliminados"),
@@ -130,7 +130,7 @@ dq_table = ('<div class="ir-tablewrap"><table class="ir-dq"><thead><tr>' + E("ir
             + E("ir_th2", "Found in raw data", "En datos brutos", "th", "n") + E("ir_th3", "Left in model", "Quedan en el modelo", "th", "n")
             + E("ir_th4", "Handling", "Tratamiento", "th") + f"</tr></thead><tbody>{rows}</tbody></table></div>")
 
-schema = [("customers", f"{n_en(R['customers_total'])} customers · region, birth year, first channel", f"{n_es(R['customers_total'])} clientes · región, año de nacimiento, canal de entrada"),
+schema = [("customers", f"{n_en(R['customers_total'])} clients · region, birth year, first channel", f"{n_es(R['customers_total'])} clientes · región, año de nacimiento, canal de entrada"),
           ("policies", f"{n_en(R['policies_total'])} policies · motor, home, life · channel, cover, payment", f"{n_es(R['policies_total'])} pólizas · auto, hogar, vida · canal, cobertura, pago"),
           ("policy_terms", "One row per policy year · premium, renewal quote, outcome", "Una fila por anualidad · prima, oferta de renovación, resultado"),
           ("claims", f"{n_en(R['claims_total'])} claims · paid / declined, days to settle", f"{n_es(R['claims_total'])} siniestros · pagado / rechazado, días hasta pago"),
@@ -150,50 +150,50 @@ for k, v, en, es in metrics: ES[k + "_v"] = v.replace(".", ",")
 # ------------------------------------------------------------------ sections
 S = []
 S.append(("01  The business question", "01  La pregunta de negocio",
-  E("ir_s1_h", "Who is about to leave at renewal, and is it worth calling them?", "¿Quién está a punto de irse al renovar y merece la pena llamarle?", "h2")
-  + E("ir_s1_p", "A fictional Spanish multi-line insurer sells motor, home and term life through tied agents, brokers, bancassurance and a direct online channel. After the 2023 price rises, the sales and customer teams asked for <b>one dashboard they can filter themselves</b>, a clear view of <b>why policyholders lapse</b>, and a decision on its <b>retention-call programme</b>: does calling customers before renewal keep them, and who should be called?",
-      "Una aseguradora multirramo española ficticia vende auto, hogar y vida riesgo a través de agentes, corredores, bancaseguros y un canal directo online. Tras las subidas de precio de 2023, los equipos comercial y de clientes pidieron <b>un dashboard que puedan filtrar ellos mismos</b>, una visión clara de <b>por qué se dan de baja los asegurados</b> y una decisión sobre su <b>programa de llamadas de retención</b>: ¿llamar antes de la renovación retiene al cliente, y a quién hay que llamar?")
-  + E("ir_s1_p2", "Deliverables: the interactive dashboard above, a four-slide summary for leadership, a lapse-risk model, and a reading of the randomised call pilot.",
-      "Entregables: el dashboard interactivo de arriba, un resumen de cuatro diapositivas para dirección, un modelo de riesgo de baja y la lectura del piloto aleatorio de llamadas.")))
+  E("ir_s1_h", "Who's about to leave at renewal, and is it worth picking up the phone?", "¿Quién está a punto de irse al renovar y merece la pena llamarle?", "h2")
+  + E("ir_s1_p", "Picture a (made-up) Spanish insurer selling motor, home and term life through tied agents, brokers, bancassurance and a direct online channel. Prices went up in 2023, clients started leaving, and the sales and client teams came to me with three asks: <b>one dashboard they can filter themselves</b>, a straight answer on <b>why clients lapse</b>, and a verdict on the <b>retention-call programme</b>. Does calling clients before renewal actually keep them? And if so, who should get the call?",
+      "Imagina una aseguradora española (inventada) que vende auto, hogar y vida riesgo a través de agentes, corredores, bancaseguros y un canal directo online. En 2023 subieron los precios, los clientes empezaron a irse y los equipos comercial y de clientes vinieron con tres peticiones: <b>un dashboard que puedan filtrar ellos mismos</b>, una respuesta clara sobre <b>por qué se dan de baja los clientes</b> y un veredicto sobre el <b>programa de llamadas de retención</b>. ¿Llamar antes de la renovación retiene de verdad? Y si es así, ¿a quién hay que llamar?")
+  + E("ir_s1_p2", "What they got: the dashboard up top, a four-slide story for leadership, a lapse-risk model, and an honest read of the randomised call pilot.",
+      "Lo que se llevaron: el dashboard de arriba, una historia de cuatro diapositivas para dirección, un modelo de riesgo de baja y una lectura honesta del piloto aleatorio de llamadas.")))
 S.append(("02  Data and quality", "02  Datos y calidad",
-  E("ir_s2_h", "Synthetic data, built like a real policy system", "Datos sintéticos, construidos como un sistema de pólizas real", "h2")
-  + E("ir_s2_p", "Every record comes from a documented generator: no real customer, insurer or employer data. Lapse behaviour follows rules I wrote (price change, channel, tenure, products held, claims), plus a hidden price-sensitivity trait the analysis never sees. The raw files include the kind of problems real extracts have, and the SQL layer finds and handles each one.",
-      "Cada registro sale de un generador documentado: no hay datos reales de clientes, aseguradoras ni empleadores. Las bajas siguen reglas que escribí yo (cambio de precio, canal, antigüedad, productos contratados, siniestros), más un rasgo oculto de sensibilidad al precio que el análisis nunca ve. Los ficheros brutos incluyen los problemas típicos de una extracción real, y la capa SQL detecta y trata cada uno.")
+  E("ir_s2_h", "Fake data, real headaches", "Datos falsos, quebraderos de cabeza reales", "h2")
+  + E("ir_s2_p", "Every record comes from a generator I wrote, so there's no real client, insurer or employer data anywhere. Lapse behaviour follows my own rules (price change, channel, tenure, products held, claims), plus a hidden price-sensitivity trait the analysis never gets to see. I also planted the kind of mess real extracts come with, and the SQL layer has to find and deal with every bit of it.",
+      "Cada registro sale de un generador que escribí yo, así que no hay datos reales de clientes, aseguradoras ni empleadores. Las bajas siguen mis propias reglas (cambio de precio, canal, antigüedad, productos contratados, siniestros), más un rasgo oculto de sensibilidad al precio que el análisis nunca llega a ver. También planté el tipo de desorden que traen las extracciones reales, y la capa SQL tiene que encontrarlo y resolverlo todo.")
   + schema_html + dq_table
   + E("ir_s2_rec", f"Reconciliation: paid claims in the model (€{rec.model_paid[0]:,.0f}) plus excluded claims (€{rec.excluded_paid[0]:,.0f}) equal the de-duplicated raw total. The pipeline stops if any check fails.",
       f"Conciliación: los siniestros pagados del modelo ({n_es(rec.model_paid[0])} €) más los excluidos ({n_es(rec.excluded_paid[0])} €) suman el total bruto sin duplicados. El proceso se detiene si falla cualquier control.", "p", "ir-cap")))
-S.append(("03  Data science: who will lapse", "03  Ciencia de datos: quién se dará de baja",
-  E("ir_s3_h", "A lapse-risk score the retention team can trust and explain", "Una puntuación de riesgo que el equipo de retención pueda entender", "h2")
-  + E("ir_s3_p", f"Each renewal gets a probability of lapsing, using only what is known on the renewal date: the price change offered, channel, product, tenure, products held, payment method, age band and the last year's claims. I trained on {n_en(mo['train_n'])} renewals from 2022–2024 and tested on 2025, a year the model never saw. Gradient boosting scored the same as a logistic regression, so I kept the logistic model: each factor has a clear effect a sales manager can read.",
-      f"Cada renovación recibe una probabilidad de baja usando solo lo que se sabe el día de la renovación: el cambio de precio ofrecido, canal, producto, antigüedad, productos contratados, forma de pago, tramo de edad y siniestros del último año. Entrené con {n_es(mo['train_n'])} renovaciones de 2022–2024 y probé con 2025, un año que el modelo no había visto. Gradient boosting puntuó igual que una regresión logística, así que me quedé con la logística: cada factor tiene un efecto claro que un responsable comercial puede leer.")
+S.append(("03  Data science: who's going to leave?", "03  Ciencia de datos: ¿quién se va a ir?",
+  E("ir_s3_h", "A risk score the retention team can trust (and explain to their boss)", "Una puntuación de riesgo en la que el equipo de retención pueda confiar (y explicar a su jefe)", "h2")
+  + E("ir_s3_p", f"Each renewal gets a probability of lapsing, using only what is known on the renewal date: the price change offered, channel, product, tenure, products held, payment method, age band and the last year's claims. I trained on {n_en(mo['train_n'])} renewals from 2022–2024 and tested on 2025, a year the model had never seen. Gradient boosting scored exactly the same as a plain logistic regression, so the simpler model won: every factor has a clear effect a sales manager can read without a data science degree.",
+      f"Cada renovación recibe una probabilidad de baja usando solo lo que se sabe el día de la renovación: el cambio de precio ofrecido, canal, producto, antigüedad, productos contratados, forma de pago, tramo de edad y siniestros del último año. Entrené con {n_es(mo['train_n'])} renovaciones de 2022–2024 y probé con 2025, un año que el modelo no había visto. Gradient boosting puntuó exactamente igual que una regresión logística sencilla, así que ganó el modelo simple: cada factor tiene un efecto claro que un responsable comercial puede leer sin ser data scientist.")
   + metrics_html + f1 + f2
   + E("ir_s3_p2", "Renewals that were part of the call group are left out of training and testing, because the call itself changes the outcome.",
       "Las renovaciones del grupo con llamada quedan fuera del entrenamiento y la prueba, porque la propia llamada cambia el resultado.", "p", "ir-cap")))
 S.append(("04  Data science: who to call", "04  Ciencia de datos: a quién llamar",
-  E("ir_s4_h", "Predicting a lapse is not the same as preventing one", "Predecir una baja no es lo mismo que evitarla", "h2")
-  + E("ir_s4_p", f"In 2025 the retention team ran a randomised pilot: half of the eligible renewals got a call before the renewal date, half did not. Overall, the call cut the lapse rate from {p_en(pi['lapse_control'], 1)} to {p_en(pi['lapse_call'], 1)} (−{pi['saved_pts']*100:.1f} pts, 95% interval {pi['lo']*100:.1f} to {pi['hi']*100:.1f}). The interesting part is <b>where</b> it works.",
-      f"En 2025 el equipo de retención hizo un piloto aleatorio: la mitad de las renovaciones elegibles recibió una llamada antes de la fecha de renovación y la otra mitad no. En conjunto, la llamada bajó la tasa de baja del {p_es(pi['lapse_control'], 1)} al {p_es(pi['lapse_call'], 1)} (−{n_es(pi['saved_pts']*100, 1)} pts, intervalo del 95% de {n_es(pi['lo']*100, 1)} a {n_es(pi['hi']*100, 1)}). Lo interesante es <b>dónde</b> funciona.")
+  E("ir_s4_h", "Spotting a leaver isn't the same as keeping them", "Detectar a quien se va no es lo mismo que retenerle", "h2")
+  + E("ir_s4_p", f"In 2025 the retention team ran a randomised pilot: half of the eligible renewals got a call before the renewal date, half did not. Overall, the call cut the lapse rate from {p_en(pi['lapse_control'], 1)} to {p_en(pi['lapse_call'], 1)} (−{pi['saved_pts']*100:.1f} pts, 95% interval {pi['lo']*100:.1f} to {pi['hi']*100:.1f}). Nice, but the fun part is <b>where</b> it works.",
+      f"En 2025 el equipo de retención hizo un piloto aleatorio: la mitad de las renovaciones elegibles recibió una llamada antes de la fecha de renovación y la otra mitad no. En conjunto, la llamada bajó la tasa de baja del {p_es(pi['lapse_control'], 1)} al {p_es(pi['lapse_call'], 1)} (−{n_es(pi['saved_pts']*100, 1)} pts, intervalo del 95% de {n_es(pi['lo']*100, 1)} a {n_es(pi['hi']*100, 1)}). Bien, pero lo divertido es <b>dónde</b> funciona.")
   + f3
-  + E("ir_s4_p2", f"Low-risk customers mostly stay anyway, so a call saves very few of them ({bmap['Low']['saved_pts']*100:.1f} pts, not significant). In the two higher-risk bands the call saves about {bmap['High']['saved_pts']*100:.0f} pts. Turned into money:",
-      f"Los clientes de riesgo bajo se quedan casi siempre, así que una llamada retiene a muy pocos ({n_es(bmap['Low']['saved_pts']*100, 1)} pts, no significativo). En las dos bandas de más riesgo la llamada evita unos {bmap['High']['saved_pts']*100:.0f} pts de bajas. Pasado a dinero:")
+  + E("ir_s4_p2", f"Low-risk clients mostly stay anyway, so calling them barely moves the needle ({bmap['Low']['saved_pts']*100:.1f} pts, not significant). In the two higher-risk bands, though, a call saves about {bmap['High']['saved_pts']*100:.0f} pts. In euros:",
+      f"Los clientes de riesgo bajo se quedan casi siempre, así que llamarles apenas cambia nada ({n_es(bmap['Low']['saved_pts']*100, 1)} pts, no significativo). En cambio, en las dos bandas de más riesgo una llamada evita unos {bmap['High']['saved_pts']*100:.0f} pts de bajas. En euros:")
   + f4
-  + E("ir_s4_p3", f"<b>Plan:</b> calling every eligible renewal means about {n_en(plan['calls_all'], 0)} calls a year for €{plan['value_all']/1e3:.0f}k of net value. Calling only the High and Very high bands means {n_en(plan['calls_target'], 0)} calls for €{plan['value_target']/1e3:.0f}k: half the work, {value_gain:.0%} more value. " + tag_assume(),
-      f"<b>Plan:</b> llamar a todas las renovaciones elegibles supone unas {n_es(plan['calls_all'])} llamadas al año y {n_es(plan['value_all']/1e3)} mil € de valor neto. Llamar solo a las bandas Alto y Muy alto supone {n_es(plan['calls_target'])} llamadas y {n_es(plan['value_target']/1e3)} mil €: la mitad de trabajo y un {value_gain:.0%} más de valor. " + '<span class="ir-tag">SUPUESTO</span>', "p", "ir-callout")))
-S.append(("05  Recommendations", "05  Recomendaciones",
+  + E("ir_s4_p3", f"<b>Plan:</b> calling every eligible renewal means about {n_en(plan['calls_all'], 0)} calls a year for €{plan['value_all']/1e3:.0f}k of net value. Calling only the High and Very high bands means {n_en(plan['calls_target'], 0)} calls for €{plan['value_target']/1e3:.0f}k: half the work, {value_gain:.0%} more value. Not a bad trade. " + tag_assume(),
+      f"<b>Plan:</b> llamar a todas las renovaciones elegibles supone unas {n_es(plan['calls_all'])} llamadas al año y {n_es(plan['value_all']/1e3)} mil € de valor neto. Llamar solo a las bandas Alto y Muy alto supone {n_es(plan['calls_target'])} llamadas y {n_es(plan['value_target']/1e3)} mil €: la mitad de trabajo y un {value_gain:.0%} más de valor. Nada mal. " + '<span class="ir-tag">SUPUESTO</span>', "p", "ir-callout")))
+S.append(("05  What I'd do next", "05  Lo que haría ahora",
   '<ul class="ir-recs">'
-  + E("ir_r1", f"<b>Make the risk score part of the weekly renewal list</b> and call the High and Very high bands first. Keep a random 10% uncalled so the effect keeps being measured.",
+  + E("ir_r1", f"<b>Put the risk score on the weekly renewal list</b> and call the High and Very high bands first. Leave a random 10% uncalled so we keep measuring whether it still works.",
       "<b>Incluir la puntuación de riesgo en el listado semanal de renovaciones</b> y llamar primero a las bandas Alto y Muy alto. Dejar un 10% aleatorio sin llamar para seguir midiendo el efecto.", "li")
-  + E("ir_r2", f"<b>Review renewal pricing above 12%.</b> Lapse jumps from {p_en(chg['7–12%'])} to {p_en(chg['12–20%'])} across that line. Test capped increases for multi-product and long-tenure customers with pricing.",
+  + E("ir_r2", f"<b>Review renewal pricing above 12%.</b> Lapse jumps from {p_en(chg['7–12%'])} to {p_en(chg['12–20%'])} across that line. Worth sitting down with pricing to test capped increases for multi-product and long-tenure clients.",
       f"<b>Revisar las subidas de renovación por encima del 12%.</b> La tasa de baja salta del {p_es(chg['7–12%'])} al {p_es(chg['12–20%'])} al cruzar esa línea. Probar con el equipo de tarificación subidas limitadas para clientes multiproducto y de larga antigüedad.", "li")
-  + E("ir_r3", f"<b>Push cross-sell in the direct online channel.</b> Only {p_en(ms['direct_online'])} of its customers hold a second product vs {p_en(ms['tied_agent'])} via agents, and a second product cuts lapse about {hold_ratio:.0f}×. Next step: a bundle offer test at the first renewal.",
+  + E("ir_r3", f"<b>Push cross-sell in the direct online channel.</b> Only {p_en(ms['direct_online'])} of its clients hold a second product vs {p_en(ms['tied_agent'])} via agents, and a second product cuts lapse about {hold_ratio:.0f}×. Next step: test a bundle offer at the first renewal.",
       f"<b>Impulsar la venta cruzada en el canal directo online.</b> Solo el {p_es(ms['direct_online'])} de sus clientes tiene un segundo producto, frente al {p_es(ms['tied_agent'])} con agentes, y un segundo producto reduce las bajas unas {hold_ratio:.0f} veces. Siguiente paso: probar una oferta de paquete en la primera renovación.", "li")
-  + E("ir_r4", "<b>Follow up every declined or slow claim before renewal.</b> It is the single strongest lapse signal, and the claims team already knows who these customers are.",
+  + E("ir_r4", "<b>Check in on every declined or slow claim before renewal.</b> It's the single loudest lapse signal, and the claims team already knows exactly who these clients are.",
       "<b>Hacer seguimiento de cada siniestro rechazado o lento antes de la renovación.</b> Es la señal de baja más fuerte, y el equipo de siniestros ya sabe quiénes son.", "li")
   + "</ul>"))
-S.append(("06  Limitations and assumptions", "06  Limitaciones y supuestos",
+S.append(("06  The small print", "06  La letra pequeña",
   '<ul>'
-  + E("ir_l1", "<b>Synthetic data.</b> I designed the patterns in the generator, so the analysis recovering them shows the method. It is not evidence about any real insurer.",
-      "<b>Datos sintéticos.</b> Los patrones los diseñé yo en el generador, así que el análisis demuestra el método al recuperarlos. No es evidencia sobre ninguna aseguradora real.", "li")
+  + E("ir_l1", "<b>Made-up data.</b> I put the patterns into the generator, so finding them again proves the method works. It says nothing about any real insurer.",
+      "<b>Datos inventados.</b> Los patrones los metí yo en el generador, así que encontrarlos de nuevo demuestra que el método funciona. No dice nada de ninguna aseguradora real.", "li")
   + E("ir_l2", f"<b>Value per call uses assumptions:</b> {pi['margin']:.0%} margin on premium, {pi['years']} extra years kept, €{pi['call_cost']:.0f} per call. The ranking of the bands holds across reasonable values; the euro amounts move with them.",
       f"<b>El valor por llamada usa supuestos:</b> margen del {pi['margin']:.0%} sobre la prima, {pi['years']} años más de permanencia y {pi['call_cost']:.0f} € por llamada. El orden de las bandas se mantiene con valores razonables; los importes cambian con ellos.", "li")
   + E("ir_l3", "<b>The pilot covers motor and home renewals with a price rise above 4%.</b> The effect of calls on life policies or small price changes is not measured.",
@@ -212,9 +212,9 @@ files = [("data/generate_data.py", "Synthetic data generator", "Generador de dat
          ("README.md", "Setup, data dictionary, definitions", "Instalación, diccionario de datos y definiciones")]
 flist = '<ul class="ir-files">' + "".join(
     f'<li><a href="{A}{f}"><code>{f}</code></a>' + E("ir_file_" + C.key(f)[5:], en, es, "span") + "</li>" for f, en, es in files) + "</ul>"
-S.append(("07  Reproduce it", "07  Reprodúcelo",
-  E("ir_s7_p", "Everything on this page is produced by the code below; the numbers in the text are read from the analysis output, not typed by hand. With Python 3.11+ and <code>pip install duckdb pandas numpy scikit-learn</code>:",
-      "Todo lo que aparece en esta página lo genera el código siguiente; las cifras del texto se leen de los resultados del análisis, no se escriben a mano. Con Python 3.11+ y <code>pip install duckdb pandas numpy scikit-learn</code>:")
+S.append(("07  Run it yourself", "07  Ejecútalo tú",
+  E("ir_s7_p", "Everything on this page comes out of the code below. Even the numbers in the text are read straight from the analysis output, never typed by hand. Grab Python 3.11+, run <code>pip install duckdb pandas numpy scikit-learn</code>, and off you go:",
+      "Todo lo que ves en esta página sale del código de abajo. Hasta las cifras del texto se leen directamente de los resultados del análisis, nunca se escriben a mano. Ten Python 3.11+, ejecuta <code>pip install duckdb pandas numpy scikit-learn</code> y listo:")
   + '<pre class="ir-code"><code>python data/generate_data.py   # 1 · raw CSVs\npython run_pipeline.py          # 2 · SQL model + checks\npython analysis/analysis.py     # 3 · results + dashboard data\npython analysis/build_page.py   # 4 · this page</code></pre>'
   + flist))
 
@@ -237,20 +237,20 @@ for kt, te, ts, kd, de, ds_ in side:
     else: dl += f"<dd>{de}</dd>"
 jump = [("ir_j0", "Dashboard", "Dashboard", "ir-dashboard"), ("ir_j00", "Summary slides", "Resumen", "ir-slides"),
         ("ir_j1", "Data quality", "Calidad de datos", "ir-s2"), ("ir_j2", "Lapse model", "Modelo de bajas", "ir-s3"),
-        ("ir_j3", "Who to call", "A quién llamar", "ir-s4"), ("ir_j4", "Recommendations", "Recomendaciones", "ir-s5"),
-        ("ir_j5", "Reproduce", "Reprodúcelo", "ir-s7"), ("ir_j6", "Download the data", "Descarga los datos", "data")]
+        ("ir_j3", "Who to call", "A quién llamar", "ir-s4"), ("ir_j4", "What I'd do", "Lo que haría", "ir-s5"),
+        ("ir_j5", "Run it yourself", "Ejecútalo tú", "ir-s7"), ("ir_j6", "Download the data", "Descarga los datos", "data")]
 for k, en, es, _ in jump: ES[k] = es
 ES.update({"brand_role": "/ANALISTA DE DATOS"})
 
 dash_head = ('<div class="ir-band-head"><div><p class="eyebrow" data-i18n="ir_dash_e">The dashboard  ·  live</p>'
-             + E("ir_dash_h", "Retention &amp; distribution, filter it yourself", "Retención y distribución: fíltralo tú mismo", "h2") + "</div>"
-             + E("ir_dash_p", "Built for the sales and customer teams. Pick a year, product, channel or region; click a channel bar or a region row to cross-filter. Every number is computed in your browser from the SQL model's aggregates.",
-                 "Pensado para los equipos comercial y de clientes. Elige año, producto, canal o región; pulsa una barra de canal o una fila de región para filtrar. Cada cifra se calcula en tu navegador a partir de los agregados del modelo SQL.") + "</div>")
+             + E("ir_dash_h", "Go on, click around", "Venga, trastea", "h2") + "</div>"
+             + E("ir_dash_p", "Built for the sales and client teams, but it's yours to break now. Pick a year, product, channel or region, or click a channel bar or region row to cross-filter. Every number is worked out live in your browser from the SQL model's aggregates.",
+                 "Pensado para los equipos comercial y de clientes, pero ahora es tuyo para romperlo. Elige año, producto, canal o región, o pulsa una barra de canal o una fila de región para filtrar. Cada cifra se calcula al momento en tu navegador a partir de los agregados del modelo SQL.") + "</div>")
 ES["ir_dash_e"] = "El dashboard  ·  en vivo"
 deck_head = ('<div class="ir-band-head"><div><p class="eyebrow" data-i18n="ir_deck_e">The story in four slides</p>'
-             + E("ir_deck_h", "What I would present to leadership", "Lo que presentaría a dirección", "h2") + "</div>"
-             + E("ir_deck_p", "One message per slide, the number first. Scroll sideways on small screens.",
-                 "Un mensaje por diapositiva, primero la cifra. Desliza en horizontal en pantallas pequeñas.") + "</div>")
+             + E("ir_deck_h", "If I had five minutes with the board", "Si tuviera cinco minutos con dirección", "h2") + "</div>"
+             + E("ir_deck_p", "One idea per slide, number first, no waffle. Swipe sideways on small screens.",
+                 "Una idea por diapositiva, primero la cifra, sin rodeos. Desliza en horizontal en pantallas pequeñas.") + "</div>")
 ES["ir_deck_e"] = "La historia en cuatro diapositivas"
 dash_note = E("ir_dash_n", "Synthetic data. Loss ratio = claims paid ÷ earned premium (no reserves). Rates on fewer than 20 renewals are hidden.",
               "Datos sintéticos. Siniestralidad = siniestros pagados ÷ prima devengada (sin reservas). Se ocultan tasas con menos de 20 renovaciones.", "p", "ir-note")
@@ -267,8 +267,11 @@ html = f'''<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1a1b26">
-  <meta name="description" content="Policyholder Retention &amp; Distribution: an insurance analytics case study by Gonzalo Jiménez Sauri with an interactive dashboard, executive summary, lapse-risk model and a randomised retention-call pilot, on synthetic data.">
-  <title>Policyholder Retention &amp; Distribution — Gonzalo Jiménez Sauri</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="description" content="Client Retention &amp; Distribution: an insurance analytics case study by Gonzalo Jiménez Sauri with an interactive dashboard, executive summary, lapse-risk model and a randomised retention-call pilot, on synthetic data.">
+  <title>Client Retention &amp; Distribution — Gonzalo Jiménez Sauri</title>
   <script>(function(){{try{{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;var l=localStorage.getItem('lang');if(!l)l=(navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en';document.documentElement.lang=l;}}catch(e){{}}}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -281,7 +284,7 @@ html = f'''<!doctype html>
 <body>
 <header class="topbar">
   <div class="page-wrap topbar-inner">
-    <a class="brand" href="../index.html" aria-label="Gonzalo Jiménez Sauri, home"><span class="brand-name">Gonzalo Jiménez Sauri</span><span class="caret" aria-hidden="true"></span></a>
+    <a class="brand" href="../index.html" aria-label="Gonzalo Jiménez Sauri, home"><span class="logo" aria-hidden="true"><i>&lt;</i>g<b>.</b>j<b>.</b>s<em>/</em><i>&gt;</i></span><span class="brand-name">Gonzalo Jiménez Sauri</span><span class="caret" aria-hidden="true"></span></a>
     <nav aria-label="Main navigation">
       <a href="../index.html#work" data-i18n="nav_work">Work</a>
       <a href="../index.html#about" data-i18n="nav_about">About</a>
@@ -298,8 +301,8 @@ html = f'''<!doctype html>
   <section class="project-hero page-wrap">
     <a href="../index.html#work" class="back-link" data-i18n="cs_back">← All case studies</a>
     {E("ir_hero_e", "Case study 02 · Insurance · renewals", "Caso 02 · Seguros · renovaciones", "p", "eyebrow")}
-    <h1 data-i18n="ir_title">Policyholder Retention &amp; Distribution</h1>
-    {E("ir_lede", "An interactive dashboard for the sales team, a four-slide story for leadership, and the data science behind one question: which policyholders are about to leave, and which ones a phone call can actually keep.", "Un dashboard interactivo para el equipo comercial, una historia en cuatro diapositivas para dirección y la ciencia de datos detrás de una pregunta: qué asegurados están a punto de irse y a cuáles una llamada puede retener de verdad.", "p", "project-lede")}
+    <h1 data-i18n="ir_title">Client Retention &amp; Distribution</h1>
+    {E("ir_lede", "A dashboard the sales team can play with, a four-slide story for the bosses, and the data science behind one simple question: which clients are about to leave, and which ones a well-timed phone call can actually keep?", "Un dashboard con el que el equipo comercial puede jugar, una historia en cuatro diapositivas para los jefes y la ciencia de datos detrás de una pregunta sencilla: ¿qué clientes están a punto de irse y a cuáles una llamada a tiempo puede retener de verdad?", "p", "project-lede")}
     <div class="brief-status"><span><i></i> <span data-i18n="ir_status">Version 1 · Dec 2026</span></span><span data-i18n="ir_synth">100% synthetic data</span></div>
     {kpi_html}
   </section>
@@ -325,7 +328,7 @@ html = f'''<!doctype html>
     </div>
   </section>
 </main>
-<footer class="footer"><div class="page-wrap footer-inner"><span>© <span id="year"></span> Gonzalo Jiménez Sauri</span><span class="dim" data-i18n="colophon">Colours: Tokyo Night · Type: Geist · Data: synthetic</span><a href="#top" data-i18n="back_top">Back to top ↑</a></div></footer>
+<footer class="footer"><div class="page-wrap footer-inner"><span>© <span id="year"></span> Gonzalo Jiménez Sauri</span><span class="dim" data-i18n="colophon">Colours: Tokyo Night · Type: Geist · Data: 100% made up</span><a href="#top" data-i18n="back_top">Back to top ↑</a></div></footer>
 <script>window.I18N_ES = {ES_JS};</script>
 <script src="../script.js"></script>
 <script src="../effects.js" defer></script>
@@ -334,7 +337,7 @@ html = f'''<!doctype html>
 </body>
 </html>
 '''
-ES.update({"ir_title": "Retención de asegurados y distribución",
+ES.update({"ir_title": "Retención de clientes y distribución",
            "ir_status": "Versión 1 · dic 2026", "ir_synth": "100% datos sintéticos"})
 html = html.replace("window.I18N_ES = " + ES_JS, "window.I18N_ES = " + json.dumps(ES, ensure_ascii=False, indent=0))
 out.write_text(html)
